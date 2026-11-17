@@ -32,6 +32,24 @@ Index only. One line per item. The verifier or critic writes the item file in it
 | B-026 | Dedup survivor keeps first-in-array; spec §9:237 says the arriving one removes the resident | T-039 | resolved (T-043: §9 kept as written, dedup now prefers the arriver via start-of-tick positions; 314 tests; spec not edited) |
 | B-027 | `ruleKRange` can report `min > max` with no guard/test; no shipped band triggers it | T-041 | open (advisory — decide: document as degenerate behavior, or add a defensive clamp) |
 | B-028 | Settings sub-screen + initials-entry confirm dispatch untested (adjacent to B-025) | T-044 | resolved (T-045: `test/ui/{settings,scores}.test.ts` — 11 exact-dispatch/sanitize tests, both mutation-confirmed; 0 src/dep change) |
+| B-029 | Reserve lives are granted but never consumed | Review 2026-11-09 | open (high) |
+| B-030 | Settings band + "modes enabled" controls have no effect | Review 2026-11-09 | open (high) |
+| B-031 | Mode select does not remember the last choice across reloads | Review 2026-11-09 | open (med) |
+| B-032 | Canvas never scales below 960 px; board clipped on phones | Review 2026-11-09 | open (high) |
+| B-033 | Correct eats have no floating +10 / +15 feedback | Review 2026-11-09 | open (med) |
+| B-034 | Level clear always waits for a keypress; no 3-level breather card | Review 2026-11-09 | open (med) |
+| B-035 | "How to play" is inline on the title instead of a screen | Review 2026-11-09 | open (low) |
+| B-036 | Straight enemies always spawn facing down | Review 2026-11-09 | open (low) |
+| B-037 | Title high-score strip shows 5 of the 8 stored scores | Review 2026-11-09 | open (low) |
+| B-038 | Two rule/board generation implementations; `board.ts` copies are test-only | Review 2026-11-09 | open (med) |
+| B-039 | `state.ts` and `tick.ts` import each other | Review 2026-11-09 | open (low) |
+| B-040 | `touch.ts` keeps a stale T-023 comment and a duplicate `TouchMode` type | Review 2026-11-09 | open (low) |
+| B-041 | `src/ui/styles.css` exceeds the 250-line file limit | Review 2026-11-09 | open (low) |
+| B-042 | `renderScreens` takes ten positional parameters | Review 2026-11-09 | open (low) |
+| B-043 | `defaultRng` is mutable module-level state in the reducer layer | Review 2026-11-09 | open (low) |
+| B-044 | Small factors/multiples targets force duplicate matching cells | Review 2026-11-09 | open (low) |
+| B-045 | Stale task branches and worktrees remain after completion | Review 2026-11-09 | open (low) |
+| B-046 | Phase 6 was marked complete without the mobile/settings checks it requires | Review 2026-11-09 | open (med) |
 
 States: `open`, `accepted`, `resolved`, `declined`.
 
