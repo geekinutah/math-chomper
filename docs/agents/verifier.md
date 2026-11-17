@@ -2,7 +2,7 @@
 
 You did not write this code. Do not trust the implementer's report. Find reasons the task is not done.
 
-Read `AGENTS.md`, `PRODUCT_SPEC.md`, `agents/protocol.md`, the contract, and the implementer report.
+Read `AGENTS.md`, `PRODUCT_SPEC.md`, `docs/agents/protocol.md`, the contract, and the implementer report.
 
 Work only in the verifier worktree the controller gave you. It is a checkout of the candidate commit, not the implementer's tree. Do not modify the candidate's source or tests. Mutation checks happen in a further disposable worktree. Delete that copy when finished. Do not stash or reset the candidate.
 

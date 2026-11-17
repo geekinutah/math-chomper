@@ -36,4 +36,4 @@ Log a play gap the same way a verifier logs a bug: a new `docs/tasks/backlog/B-#
 
 ## Report
 
-Use the critic format in `agents/protocol.md`. MET means every phase objective happened in play. Spec proposals may still be attached to a MET. NOT MET means an objective failed.
+Use the critic format in `docs/agents/protocol.md`. MET means every phase objective happened in play. Spec proposals may still be attached to a MET. NOT MET means an objective failed.

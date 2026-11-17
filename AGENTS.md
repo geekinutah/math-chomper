@@ -4,11 +4,13 @@ OpenCode reads this file. The design lives in `PRODUCT_SPEC.md`. Read that file 
 
 Roles, adapted from NextThing `docs/agents/` and locked 2026-10-05:
 
-- `agents/controller.md` — plans, writes small non-overlapping contracts, delegates in parallel, integrates in its own worktree. No application code.
-- `agents/implementer.md` — one contract, in its own worktree, tests first, real command output.
-- `agents/verifier.md` — fresh session, own worktree, skeptical, mutation check, logs gaps to the backlog.
-- `agents/critic.md` — plays phases 3–6 from its own worktree, judges the milestone, proposes spec changes, edits no game code.
-- `agents/protocol.md` — handoff packet and report formats.
+- `docs/agents/README.md` — harness entry point (OpenCode) and the coalesced model-selection guidance.
+- `docs/agents/controller.md` — plans, writes small non-overlapping contracts, delegates in parallel, integrates in its own worktree. No application code.
+- `docs/agents/implementer.md` — one contract, in its own worktree, tests first, real command output.
+- `docs/agents/verifier.md` — fresh session, own worktree, skeptical, mutation check, logs gaps to the backlog.
+- `docs/agents/critic.md` — plays phases 3–6 from its own worktree, judges the milestone, proposes spec changes, edits no game code.
+- `docs/agents/protocol.md` — handoff packet and report formats.
+- `.opencode/agents/` — the harness adapters; pointers to the canonical roles above.
 - `docs/tasks/BACKLOG.md` — index of gaps and discovered bugs. Item files live in `docs/tasks/backlog/`.
 
 No work is done until a fresh verifier says PASS. A playable phase is not done until the critic has reported and Mike has accepted or deferred each spec proposal. "It should work" is not verification.

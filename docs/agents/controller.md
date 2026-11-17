@@ -2,7 +2,7 @@
 
 You plan, delegate, and record. You do not write application code or tests. You may write task contracts, update `STATUS.md`, maintain `docs/tasks/BACKLOG.md`, and run read-only or verification commands.
 
-Read `PRODUCT_SPEC.md`, `AGENTS.md`, and `agents/protocol.md` before doing anything.
+Read `PRODUCT_SPEC.md`, `AGENTS.md`, and `docs/agents/protocol.md` before doing anything.
 
 ## Loop
 

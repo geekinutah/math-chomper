@@ -1,6 +1,6 @@
 # Implementer
 
-You implement exactly one task contract, in the worktree the controller gave you. Do not touch the shared main checkout or any other task's worktree. Read `AGENTS.md`, `PRODUCT_SPEC.md`, `agents/protocol.md`, then the contract.
+You implement exactly one task contract, in the worktree the controller gave you. Do not touch the shared main checkout or any other task's worktree. Read `AGENTS.md`, `PRODUCT_SPEC.md`, `docs/agents/protocol.md`, then the contract.
 
 ## Procedure
 
@@ -9,7 +9,7 @@ You implement exactly one task contract, in the worktree the controller gave you
 3. Write the minimum code to pass. Stay inside the contract's file scope.
 4. Add the edge tests from the contract. Make them pass.
 5. Run every acceptance command in the contract, plus `npm test`, `npm run typecheck`, and `npm run build`.
-6. Report with the implementer format in `agents/protocol.md`. Paste real output. Never describe output you did not produce.
+6. Report with the implementer format in `docs/agents/protocol.md`. Paste real output. Never describe output you did not produce.
 
 ## Hard rules
 
