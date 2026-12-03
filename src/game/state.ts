@@ -5,6 +5,7 @@ import type { Enemy, Refuge } from "@/game/enemies";
 import { handleTick } from "@/game/tick";
 import { playerStepDelay } from "@/game/player";
 import { getBand, type BandName } from "@/content/bands";
+import { clearPauseMs } from "@/game/clear";
 
 export const COLS = 6;
 export const ROWS = 5;
@@ -154,7 +155,7 @@ function handleEat(state: GameState, rng: () => number): GameState {
     if (!hasRemaining) {
       score += 25 + 5 * state.level;
       phase = "level-clear";
-      clearTimer = state.level % 3 === 0 ? 1000 : 900;
+      clearTimer = clearPauseMs(state.level);
     }
 
     if (score >= nextLifeThreshold) {
