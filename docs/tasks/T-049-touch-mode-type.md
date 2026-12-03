@@ -36,7 +36,7 @@ Do not edit `src/storage.ts`, `src/main.ts`, `PRODUCT_SPEC.md`, `STATUS.md`, or 
 |---|---------|-----------------|
 | 1 | `npm run typecheck` | Exit 0. |
 | 2 | `npm run build` | Exit 0. |
-| 3 | `npm test` | All pass, unchanged count (335 on this base; no test behavior changes). |
+| 3 | `npm test` | All pass, unchanged count (349 on this base; no test behavior changes — the parenthetical "335" in the original row predated the T-046/T-047/T-048 merges and was corrected by the controller at integration). |
 | 4 | `grep -rnE "^(export )?type TouchMode" src/` | Exactly one match, and it is `src/storage.ts:4`. (The literal pattern `type TouchMode` also matches the import member `type TouchMode,` in `src/main.ts:27`; anchor the pattern so the criterion measures declarations, not imports. Contract corrected at integration after the implementer flagged it — the implementation is unaffected.) |
 | 5 | `grep -n "T-023" src/input/touch.ts` | No match (stale comment gone). |
 | 6 | `git diff --name-only` | Only `src/input/touch.ts`. |

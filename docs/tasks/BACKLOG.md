@@ -43,7 +43,7 @@ Index only. One line per item. The verifier or critic writes the item file in it
 | B-037 | Title high-score strip shows 5 of the 8 stored scores | Review 2026-11-09 | open (low) |
 | B-038 | Two rule/board generation implementations; `board.ts` copies are test-only | Review 2026-11-09 | open (med) |
 | B-039 | `state.ts` and `tick.ts` import each other | Review 2026-11-09 | open (low) |
-| B-040 | `touch.ts` keeps a stale T-023 comment and a duplicate `TouchMode` type | Review 2026-11-09 | open (low) |
+| B-040 | `touch.ts` keeps a stale T-023 comment and a duplicate `TouchMode` type | Review 2026-11-09 | resolved (T-049: type-only import + re-export from storage; bundle byte-identical; verifier PASS r1) |
 | B-041 | `src/ui/styles.css` exceeds the 250-line file limit | Review 2026-11-09 | open (low) |
 | B-042 | `renderScreens` takes ten positional parameters | Review 2026-11-09 | open (low) |
 | B-043 | `defaultRng` is mutable module-level state in the reducer layer | Review 2026-11-09 | open (low) |

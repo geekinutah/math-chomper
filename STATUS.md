@@ -52,7 +52,7 @@ Ledger for contracted work. The controller updates this file. Other roles do not
 | T-046 | Reserve Lives Consumed (B-029) | 6 | done | 1 | — | no |
 | T-047 | Mode Select Honors Settings (B-030) | 6 | done | 1 | — | no |
 | T-048 | Straight Spawn Direction (B-036) | — | in progress | 1 | ../math-chomper-worktrees/t-048-straight-spawn-direction | no |
-| T-049 | Single TouchMode Type (B-040) | — | in progress | 1 | ../math-chomper-worktrees/t-049-touch-mode-type | no |
+| T-049 | Single TouchMode Type (B-040) | — | done | 1 | — | no |
 | T-050 | Level Clear Auto-Advance (B-034a) | 6 | in progress | 1 | ../math-chomper-worktrees/t-050-level-clear-auto-advance | no |
 | T-051 | Canvas Fits Small Viewports (B-032) | 6 | in progress | 1 | ../math-chomper-worktrees/t-051-canvas-small-viewport | no |
 | T-052 | How to Play Screen (B-035) | 6 | in progress | 1 | ../math-chomper-worktrees/t-052-how-to-play-screen | no |
