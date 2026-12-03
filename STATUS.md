@@ -68,6 +68,7 @@ Ledger for contracted work. The controller updates this file. Other roles do not
 | T-064 | Touch Reserve (B-048) | 6 | done | 1 | — | no |
 | T-065 | Enemy-Cleared Pause (B-049) | 6 | done | 1 | — | no |
 | T-066 | HUD Rescale (B-056) | 6 | done | 1 | — | no |
+| T-067 | Floater Visibility (critic) | 6 | in progress | 1 | ../math-chomper-worktrees/t-067-floater-visibility | no |
 
 States: `todo`, `in progress`, `verifying`, `done`, `blocked`.
 
