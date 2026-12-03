@@ -34,7 +34,7 @@ Index only. One line per item. The verifier or critic writes the item file in it
 | B-028 | Settings sub-screen + initials-entry confirm dispatch untested (adjacent to B-025) | T-044 | resolved (T-045: `test/ui/{settings,scores}.test.ts` — 11 exact-dispatch/sanitize tests, both mutation-confirmed; 0 src/dep change) |
 | B-029 | Reserve lives are granted but never consumed | Review 2026-11-09 | resolved (T-046: reserve-first consumption, 6 tests, mutation-confirmed; 341 tests) |
 | B-030 | Settings band + "modes enabled" controls have no effect | Review 2026-11-09 | resolved (T-047: mode select reads settings band + enabled modes, fail-open; 11 tests, 3 mutations; 343 tests) |
-| B-031 | Mode select does not remember the last choice across reloads | Review 2026-11-09 | open (med) |
+| B-031 | Mode select does not remember the last choice across reloads | Review 2026-11-09 | resolved (T-055: `settings.lastMode` + start-run save; 7 tests, 5 mutations; end-to-end save glue untested → B-051) |
 | B-032 | Canvas never scales below 960 px; board clipped on phones | Review 2026-11-09 | resolved (T-051: `computeScale` whole-step ≥1× / fractional below; 6 tests, 3 mutations; §12 amendment proposed as STATUS #9) |
 | B-033 | Correct eats have no floating +10 / +15 feedback | Review 2026-11-09 | open (med) |
 | B-034 | Level clear always waits for a keypress; no 3-level breather card | Review 2026-11-09 | open (med) |
@@ -44,7 +44,7 @@ Index only. One line per item. The verifier or critic writes the item file in it
 | B-038 | Two rule/board generation implementations; `board.ts` copies are test-only | Review 2026-11-09 | open (med) |
 | B-039 | `state.ts` and `tick.ts` import each other | Review 2026-11-09 | open (low) |
 | B-040 | `touch.ts` keeps a stale T-023 comment and a duplicate `TouchMode` type | Review 2026-11-09 | resolved (T-049: type-only import + re-export from storage; bundle byte-identical; verifier PASS r1) |
-| B-041 | `src/ui/styles.css` exceeds the 250-line file limit | Review 2026-11-09 | open (low) |
+| B-041 | `src/ui/styles.css` exceeds the 250-line file limit | Review 2026-11-09 | resolved (T-057: split into base/screens/scores, byte-identical move, bundle unchanged; verifier PASS r1) |
 | B-042 | `renderScreens` takes ten positional parameters | Review 2026-11-09 | open (low) |
 | B-043 | `defaultRng` is mutable module-level state in the reducer layer | Review 2026-11-09 | open (low) |
 | B-044 | Small factors/multiples targets force duplicate matching cells | Review 2026-11-09 | open (low) |
@@ -52,6 +52,9 @@ Index only. One line per item. The verifier or critic writes the item file in it
 | B-046 | Phase 6 was marked complete without the mobile/settings checks it requires | Review 2026-11-09 | open (med) |
 | B-047 | Reserve-life hit-sound wiring in `main.ts` is untested | T-046 | open (low) |
 | B-048 | Touch d-pad overlaps the playfield on short/landscape phone viewports | T-051 | open (med) |
+| B-049 | Enemy-cleared level enters `level-clear` with no pause (`tick.ts` does not set `clearTimer`) | T-050 | open (med) |
+| B-050 | `.mc-clear-score` has no CSS rule; the score line renders at body size | T-056 | open (low) |
+| B-051 | Mode-select start-run choice save in `main.ts` is untested end-to-end | T-055 | open (low) |
 
 States: `open`, `accepted`, `resolved`, `declined`.
 
