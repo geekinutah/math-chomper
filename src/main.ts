@@ -1,4 +1,5 @@
 import { createInitialState, reduce, type Action, type GameMode, type GameState } from "@/game/state";
+import { lostLife } from "@/game/lives";
 import { createRng, seedFromTime } from "@/game/rng";
 import { createLoop } from "@/game/loop";
 import { attachKeyboard } from "@/input/keyboard";
@@ -73,7 +74,7 @@ function playForTransition(action: Action, prev: GameState, next: GameState): vo
     playLevelClear();
     return;
   }
-  if (next.lives < prev.lives) {
+  if (lostLife(prev, next)) {
     if (action.type === "eat") playWrong();
     else playHit();
     // saveScore rejects scores <= 0, so a 0-point run can never rank.
