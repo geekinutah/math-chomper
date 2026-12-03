@@ -68,7 +68,7 @@ Ledger for contracted work. The controller updates this file. Other roles do not
 | T-064 | Touch Reserve (B-048) | 6 | done | 1 | — | no |
 | T-065 | Enemy-Cleared Pause (B-049) | 6 | done | 1 | — | no |
 | T-066 | HUD Rescale (B-056) | 6 | done | 1 | — | no |
-| T-067 | Floater Visibility (critic) | 6 | in progress | 1 | ../math-chomper-worktrees/t-067-floater-visibility | no |
+| T-067 | Floater Visibility (critic) | 6 | done | 1 | — | no |
 
 States: `todo`, `in progress`, `verifying`, `done`, `blocked`.
 
@@ -77,6 +77,8 @@ States: `todo`, `in progress`, `verifying`, `done`, `blocked`.
 None. (T-038 round 1 reported a contract ambiguity — the B-023 test's literal `1..200` seed range is a no-op under the LCG first-draw bias. Controller resolved 2026-10-06: use `61537..61736`; contract + B-023 updated. Not a blocker, round 2 proceeds.)
 
 ## Sequencing
+
+- **Run 2026-12-03 (controller + implementers/verifiers/critic on `foundry/deepseek-v4.1-flash`):** contracts T-046–T-067 took the phase-6 remediation backlog through the loop. **Resolved:** B-029, B-030, B-031, B-032 (spec proposal #9), B-033, B-034 (two-part), B-035, B-036, B-037, B-038 (round 3 of 3), B-040, B-041, B-047, B-048, B-049, B-050, B-052, B-056, B-058. **Filed during the run:** B-047–B-058. **Still open:** B-020/B-027 (advisory), B-039 (circular import), B-042–B-044, B-046 (phase-6 verification gap), B-051, B-053–B-055, B-057. Gate: **414 tests**, typecheck 0, build 0, every file under 250. The phase-6 critic played `b669ca1` and reported **BLOCKED at its step limit** with a partial log (see `evidence/phase-6-critic-2026-12-03.md`); it confirmed the floating-score invisibility, which T-067 fixes. The phase is **not accepted**: a fresh critic must finish the remaining checks (pause, mute, 8-row strip, 390×844 layout + d-pad, empty/wrong eat, clean die/dodge, level-clear card/timing, dist build), and Mike must accept or defer the spec proposals.
 
 - Wave 2026-10-06 complete: T-033–T-037 merged at 7713cdb (B-011/B-017/B-019/B-018/B-005 resolved). All src files free again.
 - **T-038** (B-006, `state.ts`+`screens.ts`+`state.test.ts`; carried B-023) — **done** at cf3568b (verifier PASS r2; B-006 + B-023 resolved; B-025 filed — no unit test imports `src/ui`).

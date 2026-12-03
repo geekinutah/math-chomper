@@ -31,7 +31,7 @@ Do not touch `src/game/*`, `src/render/sprites.ts`, `PRODUCT_SPEC.md`, `STATUS.m
 | 3 | `npm run build` | Exit 0. |
 | 4 | `git diff --name-only` | Only `src/render/canvas.ts`, `test/render.test.ts`. |
 | 5 | `grep -n "3ddc6e" src/render/canvas.ts` | No match (the floater no longer uses the player green). |
-| 6 | `grep -n "f4f1e8" src/render/canvas.ts \| wc -l` | At least 2 (the cell text and the floater). |
+| 6 | `grep -n "TEXT" src/render/canvas.ts` | The one `TEXT` definition is used at both the cell and floater `fillStyle` sites (corrected at integration; the original count row was wrong). |
 
 ## Red evidence
 

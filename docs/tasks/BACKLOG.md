@@ -60,6 +60,9 @@ Index only. One line per item. The verifier or critic writes the item file in it
 | B-054 | `rule-k.ts` comment still names the deleted `genRule` | T-058 | open (low) |
 | B-056 | `applyScale` is not re-run when the HUD appears | T-064 | resolved (T-066: hoisted `applyScale` + HUD-change re-scale; live Playwright overflow check) |
 | B-057 | The level-clearing tick still spawns enemies and refuges; `next-level` leaves `pendingSpawnAt` set | T-065 | open (low) |
+| B-058 | Floating score is drawn under the player in the player's own green | Critic 2026-12-03 | resolved (T-067: board text colour + fillStyle assertion) |
+| B-059 | Floating score still overlaps the player sprite; white on bright green is low contrast | T-067 | open (low) |
+| B-060 | Initial canvas fill is `#000000`, not the palette background | T-067 | open (low) |
 
 States: `open`, `accepted`, `resolved`, `declined`.
 
