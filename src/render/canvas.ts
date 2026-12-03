@@ -79,7 +79,7 @@ function drawFloater(ctx: CanvasRenderingContext2D, state: GameState): void {
   ctx.font = "20px monospace";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillText(`+${lastEat.points}`, x + CELL / 2, y + CELL / 2 - rise);
+  ctx.fillText(`+${lastEat.points}`, x + CELL / 2, y + 8 - rise);
 }
 
 export function renderBoard(ctx: CanvasRenderingContext2D, state: GameState): void {
