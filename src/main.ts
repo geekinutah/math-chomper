@@ -3,7 +3,7 @@ import { lostLife } from "@/game/lives";
 import { createRng, seedFromTime } from "@/game/rng";
 import { createLoop } from "@/game/loop";
 import { attachKeyboard } from "@/input/keyboard";
-import { attachTouch } from "@/input/touch";
+import { attachTouch, touchVisible } from "@/input/touch";
 import { renderBoard, createBoardCanvas } from "@/render/canvas";
 import { computeScale, DESIGN_H, DESIGN_W } from "@/render/scale";
 import { renderHud } from "@/ui/hud";
@@ -120,10 +120,12 @@ const attachTouchControls = (mode: TouchMode): void => {
 attachTouchControls(settings.touch);
 
 const onSettingsChange = (s: Settings): void => {
-  if (s.touch !== settings.touch) attachTouchControls(s.touch);
+  const touchChanged = s.touch !== settings.touch;
+  if (touchChanged) attachTouchControls(s.touch);
   settings = s;
   saveSettings(s);
   setMuted(s.mute);
+  if (touchChanged) applyScale();
   renderAll(state);
 };
 
@@ -184,11 +186,15 @@ createLoop(
   () => state,
 );
 
+const TOUCH_RESERVE_PX = 190;
+
 const applyScale = (): void => {
   const availW = window.innerWidth;
   const availH = window.innerHeight;
   const hudH = hudEl.classList.contains("hidden") ? 0 : hudEl.offsetHeight || 40;
-  const availBoardH = availH - hudH - 20;
+  const reserve = touchVisible(settings.touch, availW) ? TOUCH_RESERVE_PX : 0;
+  document.body.style.paddingBottom = reserve + "px";
+  const availBoardH = availH - hudH - reserve - 20;
   const scale = computeScale(availW, availBoardH);
   const cssW = DESIGN_W * scale;
   const cssH = DESIGN_H * scale;

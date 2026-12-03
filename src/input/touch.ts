@@ -23,6 +23,10 @@ function hasTouch(): boolean {
 
 type Point = { x: number; y: number };
 
+export function touchVisible(mode: TouchMode, viewportWidth: number): boolean {
+  return mode === "always" || viewportWidth < AUTO_VIEWPORT_PX;
+}
+
 export function attachTouch(
   dispatch: (action: Action) => void,
   getPhase: () => string,
@@ -33,7 +37,7 @@ export function attachTouch(
   root.className = "mc-touch";
 
   const applyVisibility = (): void => {
-    const visible = mode === "always" || window.innerWidth < AUTO_VIEWPORT_PX;
+    const visible = touchVisible(mode, window.innerWidth);
     root.classList.toggle("touch-visible", visible);
   };
   applyVisibility();
