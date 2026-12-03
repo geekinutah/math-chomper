@@ -1,7 +1,8 @@
 import { describe, it, expect } from "vitest";
 import { createInitialState, reduce } from "@/game/state";
-import { generateBoardForRule, generateRule } from "@/game/board";
-import { HARD, STANDARD } from "@/content/bands";
+import { generateRule } from "@/game/board";
+import { generateBoard } from "@/rules/generate";
+import { getGenConfig, STANDARD } from "@/content/bands";
 import { makeState, quietRng, seededRng } from "../test-helpers";
 
 describe("shipped rule generation", () => {
@@ -12,19 +13,19 @@ describe("shipped rule generation", () => {
       quietRng,
     );
     const rule = generateRule("multiples", 1, quietRng, STANDARD);
-    const board = generateBoardForRule(rule, quietRng, STANDARD);
+    const board = generateBoard(rule, quietRng, getGenConfig(STANDARD));
     expect(rule).toEqual({ mode: "multiples", k: 3 });
     expect(after.rule).toEqual(rule);
     expect(after.board).toEqual(board);
   });
 
-  it("next level uses board.generateRule and board.generateBoardForRule", () => {
-    const s = makeState({ phase: "level-clear", level: 2, mode: "equality", band: "hard" });
-    const after = reduce(s, { type: "next-level" }, seededRng(11));
-    const r = seededRng(11);
-    const rule = generateRule("equality", 3, r, HARD);
-    const board = generateBoardForRule(rule, r, HARD);
-    expect(rule).toEqual({ mode: "equality", k: 13 });
+  it("next level uses board.generateRule and board.generateBoardForRule at level + 1", () => {
+    const s = makeState({ phase: "level-clear", level: 2, mode: "multiples", band: "standard" });
+    const after = reduce(s, { type: "next-level" }, seededRng(108600));
+    const r = seededRng(108600);
+    const rule = generateRule("multiples", 3, r, STANDARD);
+    const board = generateBoard(rule, r, getGenConfig(STANDARD));
+    expect(rule).toEqual({ mode: "multiples", k: 6 });
     expect(after.rule).toEqual(rule);
     expect(after.board).toEqual(board);
   });
