@@ -1,9 +1,8 @@
 import type { Action, Dir } from "@/game/state";
 import "./touch.css";
 
-// T-023 will own this type in src/storage.ts once that worktree merges;
-// defined locally so this module typechecks before the merge.
-export type TouchMode = "always" | "auto";
+import type { TouchMode } from "@/storage";
+export type { TouchMode } from "@/storage";
 
 const SWIPE_MIN_PX = 30;
 const TAP_MAX_PX = 10;
