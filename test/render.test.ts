@@ -5,7 +5,7 @@ import type { Enemy } from "@/game/enemies";
 import { renderBoard } from "@/render/canvas";
 import { emptyBoard } from "./test-helpers";
 
-type Call = { method: string; args: unknown[] };
+type Call = { method: string; args: unknown[]; fillStyle: string };
 
 class FakeCtx {
   calls: Call[] = [];
@@ -17,7 +17,7 @@ class FakeCtx {
   textBaseline = "";
 
   record(method: string, ...args: unknown[]): void {
-    this.calls.push({ method, args });
+    this.calls.push({ method, args, fillStyle: this.fillStyle });
   }
 
   fillRect(...args: unknown[]): void {
@@ -192,6 +192,10 @@ describe("render", () => {
     expect(floats).toHaveLength(1);
     expect(floats[0].args[1]).toBe(430);
     expect(floats[0].args[2]).toBeLessThan(300);
+    // The player is drawn as a #3ddc6e circle at the cell centre, so the floater
+    // must use the board text colour to stay legible over it.
+    expect(floats[0].fillStyle).toBe("#f4f1e8");
+    expect(floats[0].fillStyle).not.toBe("#3ddc6e");
   });
 
   it("it expires", () => {
