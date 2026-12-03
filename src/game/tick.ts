@@ -9,6 +9,7 @@ import { matches } from "@/rules/match";
 import type { Cell, Rule } from "@/rules/types";
 import { getBand, getGenConfig, getEnemyKinds, type BandName } from "@/content/bands";
 import { generateExprCell, type GenConfig } from "@/rules/generate";
+import { clearPauseMs } from "./clear";
 
 function cellIdx(pos: { col: number; row: number }): number {
   return pos.row * COLS + pos.col;
@@ -66,6 +67,7 @@ export function handleTick(
   let newBoard = state.board;
   let refuge = state.refuge;
   let pendingSpawnAt = state.pendingSpawnAt;
+  let clearTimer = state.clearTimer;
 
   if (freezeTimer > 0) {
     freezeTimer = Math.max(0, freezeTimer - dtMs);
@@ -119,6 +121,7 @@ export function handleTick(
         if (allMatchesCleared(newBoard, state.rule)) {
           phase = "level-clear";
           score += 25 + 5 * state.level;
+          clearTimer = clearPauseMs(state.level);
         }
       }
     }
@@ -131,6 +134,7 @@ export function handleTick(
       if (allMatchesCleared(newBoard, state.rule)) {
         phase = "level-clear";
         score += 25 + 5 * state.level;
+        clearTimer = clearPauseMs(state.level);
       }
     }
 
@@ -234,5 +238,6 @@ export function handleTick(
     pendingDir,
     queuedDir,
     pendingSpawnAt,
+    clearTimer,
   };
 }
