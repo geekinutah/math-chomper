@@ -32,6 +32,7 @@ import {
 import type { BandName } from "@/content/bands";
 
 const rng = createRng(seedFromTime(Date.now()));
+const TOUCH_RESERVE_PX = 190;
 
 const canvas = document.querySelector<HTMLCanvasElement>("#board");
 const hudEl = document.querySelector<HTMLElement>("#hud");
@@ -58,6 +59,7 @@ let scores: ScoreEntry[] = loadScores();
 let runQualifies = false;
 let runScoreSaved = false;
 let detachTouch: (() => void) | null = null;
+let lastHudHidden: boolean | null = null;
 
 setMuted(settings.mute);
 
@@ -162,7 +164,12 @@ const renderAll = (s: GameState): void => {
     scores,
     showInitials ? onScoreSave : undefined,
   );
-  hudEl.classList.toggle("hidden", s.phase === "title");
+  const hudHidden = s.phase === "title";
+  hudEl.classList.toggle("hidden", hudHidden);
+  if (hudHidden !== lastHudHidden) {
+    lastHudHidden = hudHidden;
+    applyScale();
+  }
 };
 
 renderAll(state);
@@ -186,9 +193,11 @@ createLoop(
   () => state,
 );
 
-const TOUCH_RESERVE_PX = 190;
-
-const applyScale = (): void => {
+function applyScale(): void {
+  // Hoisted declaration: TS does not carry the module-init null checks into it.
+  if (canvas === null || hudEl === null || boardWrap === null || gameEl === null) {
+    throw new Error("Missing layout elements");
+  }
   const availW = window.innerWidth;
   const availH = window.innerHeight;
   const hudH = hudEl.classList.contains("hidden") ? 0 : hudEl.offsetHeight || 40;
@@ -204,7 +213,7 @@ const applyScale = (): void => {
   boardWrap.style.width = cssW + "px";
   boardWrap.style.height = cssH + "px";
   gameEl.style.width = cssW + "px";
-};
+}
 
 applyScale();
 window.addEventListener("resize", applyScale);
