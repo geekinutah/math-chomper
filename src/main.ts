@@ -5,6 +5,7 @@ import { createLoop } from "@/game/loop";
 import { attachKeyboard } from "@/input/keyboard";
 import { attachTouch } from "@/input/touch";
 import { renderBoard, createBoardCanvas } from "@/render/canvas";
+import { computeScale, DESIGN_H, DESIGN_W } from "@/render/scale";
 import { renderHud } from "@/ui/hud";
 import { renderScreens, type SubScreen } from "@/ui/screens";
 import {
@@ -176,9 +177,9 @@ const applyScale = (): void => {
   const availH = window.innerHeight;
   const hudH = hudEl.classList.contains("hidden") ? 0 : hudEl.offsetHeight || 40;
   const availBoardH = availH - hudH - 20;
-  const scale = Math.max(1, Math.min(Math.floor(availW / 960), Math.floor(availBoardH / 600)));
-  const cssW = 960 * scale;
-  const cssH = 600 * scale;
+  const scale = computeScale(availW, availBoardH);
+  const cssW = DESIGN_W * scale;
+  const cssH = DESIGN_H * scale;
   canvas.style.width = cssW + "px";
   canvas.style.height = cssH + "px";
   hudEl.style.maxWidth = cssW + "px";
