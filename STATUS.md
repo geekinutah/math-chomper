@@ -63,7 +63,7 @@ Ledger for contracted work. The controller updates this file. Other roles do not
 | T-059 | Sound-Transition Decision (B-047) | — | done | 1 | — | no |
 | T-060 | Title Strip 8 (B-037) | — | done | 1 | — | no |
 | T-061 | Clear-Score CSS (B-050) | — | done | 1 | — | no |
-| T-062 | Level-Clear simTime Assertion (B-052) | — | in progress | 1 | ../math-chomper-worktrees/t-062-level-clear-simtime | no |
+| T-062 | Level-Clear simTime Assertion (B-052) | — | done | 1 | — | no |
 
 States: `todo`, `in progress`, `verifying`, `done`, `blocked`.
 

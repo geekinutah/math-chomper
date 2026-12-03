@@ -55,7 +55,7 @@ Index only. One line per item. The verifier or critic writes the item file in it
 | B-049 | Enemy-cleared level enters `level-clear` with no pause (`tick.ts` does not set `clearTimer`) | T-050 | open (med) |
 | B-050 | `.mc-clear-score` has no CSS rule; the score line renders at body size | T-056 | resolved (T-061: one rule, 18 px `--mc-faint`; bundled-CSS grep verified) |
 | B-051 | Mode-select start-run choice save in `main.ts` is untested end-to-end | T-055 | open (low) |
-| B-052 | Level-clear test does not assert `simTime` is held | T-050 | open (low) |
+| B-052 | Level-clear test does not assert `simTime` is held | T-050 | resolved (T-062: exact `simTime` assertion; mutation-confirmed) |
 | B-053 | `styles-scores.css` comment says the title strip is "top 5" | T-060 | open (low) |
 | B-054 | `rule-k.ts` comment still names the deleted `genRule` | T-058 | open (low) |
 
