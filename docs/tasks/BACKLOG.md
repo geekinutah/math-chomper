@@ -48,7 +48,7 @@ Index only. One line per item. The verifier or critic writes the item file in it
 | B-042 | `renderScreens` takes ten positional parameters | Review 2026-11-09 | open (low) |
 | B-043 | `defaultRng` is mutable module-level state in the reducer layer | Review 2026-11-09 | open (low) |
 | B-044 | Small factors/multiples targets force duplicate matching cells | Review 2026-11-09 | open (low) |
-| B-045 | Stale task branches and worktrees remain after completion | Review 2026-11-09 | open (low) |
+| B-045 | Stale task branches and worktrees remain after completion | Review 2026-11-09 | resolved (2026-12-03: every named local/remote branch merged-and-deleted or confirmed superseded; `main` is the only branch, one worktree) |
 | B-046 | Phase 6 was marked complete without the mobile/settings checks it requires | Review 2026-11-09 | open (med) |
 
 States: `open`, `accepted`, `resolved`, `declined`.
