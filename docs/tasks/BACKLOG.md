@@ -41,7 +41,7 @@ Index only. One line per item. The verifier or critic writes the item file in it
 | B-035 | "How to play" is inline on the title instead of a screen | Review 2026-11-09 | resolved (T-052: `src/ui/how-to-play.ts` + title sub-screen; 6 tests, 4 mutations) |
 | B-036 | Straight enemies always spawn facing down | Review 2026-11-09 | resolved (T-048: `legalSpawnDirs` + seeded straight spawn direction; 6 tests, 4 mutations; round 2 after a contract-test correction) |
 | B-037 | Title high-score strip shows 5 of the 8 stored scores | Review 2026-11-09 | resolved (T-060: `slice(0, MAX_SCORES)`; 2 tests, 3 mutations) |
-| B-038 | Two rule/board generation implementations; `board.ts` copies are test-only | Review 2026-11-09 | open (med) |
+| B-038 | Two rule/board generation implementations; `board.ts` copies are test-only | Review 2026-11-09 | resolved (T-058: board.ts is the single generator, band required; state.ts 249→227; 2 decisive tests, 4 mutations; round 3 of 3) |
 | B-039 | `state.ts` and `tick.ts` import each other | Review 2026-11-09 | open (low) |
 | B-040 | `touch.ts` keeps a stale T-023 comment and a duplicate `TouchMode` type | Review 2026-11-09 | resolved (T-049: type-only import + re-export from storage; bundle byte-identical; verifier PASS r1) |
 | B-041 | `src/ui/styles.css` exceeds the 250-line file limit | Review 2026-11-09 | resolved (T-057: split into base/screens/scores, byte-identical move, bundle unchanged; verifier PASS r1) |
