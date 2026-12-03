@@ -4,6 +4,12 @@ Read `AGENTS.md` first. The shared [protocol](protocol.md) defines handoffs and 
 
 OpenCode is the harness. It is the only one configured in this repository (`.opencode/agents/`). The roles are harness-neutral Markdown, so another harness can be driven from the same files — see [Extending to another harness](#extending-to-another-harness) for a worked example.
 
+## How this repository was built
+
+This repository is an instance of the workflow described here, not only documentation of it. The spec was written with Claude Opus 5.5; the build was driven by Qwen3.8-27b as controller, with the same model implementing and verifying, and it stopped at a playable but deliberately unpolished state. The run is frozen at tag `v0.6.0-qwen38`, which is the starting point if you want to repeat it on another model.
+
+The full account — what the loop did unaided, what the human decided, and what it got wrong — is in [`../how-this-was-built.md`](../how-this-was-built.md).
+
 ## OpenCode
 
 Four adapters in `.opencode/agents/` point at the canonical role files:
@@ -68,7 +74,7 @@ Well-specified, bounded, single-behavior contracts; verbose reading and searchin
 | xAI | Grok 4.7 | `grok/grok-4.7` |
 | Google | Gemini 4 Hydrogen | `google/gemini-4-hydrogen` |
 
-Every vendor's executor lands here: Hydrogen under Antigravity's Orchestrator, Terra as the model Codex subagents run on, Sonnet 5.5 workers under an Opus lead, and this repository's local Qwen default.
+Every vendor's executor lands here: Hydrogen under Antigravity's Orchestrator, Terra as the model Codex subagents run on, Sonnet 5.5 workers under an Opus lead, and Qwen3.8-27B, which built this repository's baseline and is pinned in the adapters at tag `v0.6.0-qwen38`.
 
 ### Effort is provider-specific
 

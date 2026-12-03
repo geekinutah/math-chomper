@@ -2,6 +2,8 @@
 
 OpenCode reads this file. The design lives in `PRODUCT_SPEC.md`. Read that file before writing gameplay code. If this file and the spec disagree, the spec wins on behavior and this file wins on process.
 
+This repository is a worked example of the agent loop documented in `docs/agents/`; the game is the workload and the loop is the subject. See `docs/how-this-was-built.md`. The shipped state is deliberately unpolished: open gaps belong in the backlog, and fixing one outside your contract is a drive-by, not a contribution.
+
 Roles, adapted from NextThing `docs/agents/` and locked 2026-10-05:
 
 - `docs/agents/README.md` — harness entry point (OpenCode) and the coalesced model-selection guidance.

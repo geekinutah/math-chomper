@@ -69,6 +69,7 @@ None. (T-038 round 1 reported a contract ambiguity — the B-023 test's literal 
 - **T-045** (B-028 — the adjacent settings/scores dispatch tests the T-044 harness left out; Mike: "do B-028 now") — **done** at 036adce (verifier PASS r1; 11 tests, both mutation-confirmed; zero `src/`/dep/config change). B-028 resolved. Combined gate green (**335 tests**, typecheck 0, build 0, no file over 250).
 - **The full `src/ui` screen layer is now dispatch-tested** (screens, mode-select, settings, scores — 21 UI tests across the four `test/ui/*` files, all jsdom). All Mike-requested work (B-026, B-025, B-028) is complete.
 - **Remaining open / advisory (not scheduled):** B-020 (advisory — re-approve install scripts on a *future* dep bump; none on the current tree), B-027 (advisory — `ruleKRange` degenerate `min>max`; no shipped band triggers it). (B-028 resolved by T-045.)
+- **Baseline tagged 2026-12-03:** `c950328` is `v0.6.0-qwen38`, the frozen Qwen3.8-27b run (phases 1–6, gate green at 335 tests). It is the documented starting point for repeating the loop on a different model; see `docs/how-this-was-built.md`. The post-run review backlog (B-029–B-046) landed after the tag and is not part of it.
 
 ## Spec proposals awaiting Mike
 
