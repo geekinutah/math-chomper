@@ -32,8 +32,8 @@ Index only. One line per item. The verifier or critic writes the item file in it
 | B-026 | Dedup survivor keeps first-in-array; spec §9:237 says the arriving one removes the resident | T-039 | resolved (T-043: §9 kept as written, dedup now prefers the arriver via start-of-tick positions; 314 tests; spec not edited) |
 | B-027 | `ruleKRange` can report `min > max` with no guard/test; no shipped band triggers it | T-041 | open (advisory — decide: document as degenerate behavior, or add a defensive clamp) |
 | B-028 | Settings sub-screen + initials-entry confirm dispatch untested (adjacent to B-025) | T-044 | resolved (T-045: `test/ui/{settings,scores}.test.ts` — 11 exact-dispatch/sanitize tests, both mutation-confirmed; 0 src/dep change) |
-| B-029 | Reserve lives are granted but never consumed | Review 2026-11-09 | open (high) |
-| B-030 | Settings band + "modes enabled" controls have no effect | Review 2026-11-09 | open (high) |
+| B-029 | Reserve lives are granted but never consumed | Review 2026-11-09 | resolved (T-046: reserve-first consumption, 6 tests, mutation-confirmed; 341 tests) |
+| B-030 | Settings band + "modes enabled" controls have no effect | Review 2026-11-09 | resolved (T-047: mode select reads settings band + enabled modes, fail-open; 11 tests, 3 mutations; 343 tests) |
 | B-031 | Mode select does not remember the last choice across reloads | Review 2026-11-09 | open (med) |
 | B-032 | Canvas never scales below 960 px; board clipped on phones | Review 2026-11-09 | open (high) |
 | B-033 | Correct eats have no floating +10 / +15 feedback | Review 2026-11-09 | open (med) |
@@ -50,6 +50,7 @@ Index only. One line per item. The verifier or critic writes the item file in it
 | B-044 | Small factors/multiples targets force duplicate matching cells | Review 2026-11-09 | open (low) |
 | B-045 | Stale task branches and worktrees remain after completion | Review 2026-11-09 | resolved (2026-12-03: every named local/remote branch merged-and-deleted or confirmed superseded; `main` is the only branch, one worktree) |
 | B-046 | Phase 6 was marked complete without the mobile/settings checks it requires | Review 2026-11-09 | open (med) |
+| B-047 | Reserve-life hit-sound wiring in `main.ts` is untested | T-046 | open (low) |
 
 States: `open`, `accepted`, `resolved`, `declined`.
 
