@@ -16,6 +16,18 @@ function overScreen(container: HTMLElement): Element {
   return el;
 }
 
+function clearText(container: HTMLElement): Element {
+  const el = container.querySelector(".mc-clear-text");
+  if (!el) throw new Error("missing .mc-clear-text");
+  return el;
+}
+
+function clearScore(container: HTMLElement): Element {
+  const el = container.querySelector(".mc-clear-score");
+  if (!el) throw new Error("missing .mc-clear-score");
+  return el;
+}
+
 describe("screens dispatch", () => {
   it("game-over Menu dispatches { type: 'title' }", () => {
     const container = document.createElement("div");
@@ -100,5 +112,36 @@ describe("screens dispatch", () => {
     renderScreens(container, makeState({ phase: "game-over" }), vi.fn());
     expect(titleScreen(container).classList.contains("hidden")).toBe(true);
     expect(overScreen(container).classList.contains("hidden")).toBe(false);
+  });
+});
+
+describe("level-clear card", () => {
+  it("shows the level and the bonus", () => {
+    const container = document.createElement("div");
+    renderScreens(container, makeState({ phase: "level-clear", level: 4, score: 120 }), vi.fn());
+    const text = clearText(container).textContent ?? "";
+    expect(text).toContain("Level 4");
+    expect(text).toContain("+45");
+  });
+
+  it("shows the run score", () => {
+    const container = document.createElement("div");
+    renderScreens(container, makeState({ phase: "level-clear", level: 4, score: 120 }), vi.fn());
+    expect(clearScore(container).textContent).toContain("120");
+  });
+
+  it("every-third-level card also carries the score", () => {
+    const container = document.createElement("div");
+    renderScreens(container, makeState({ phase: "level-clear", level: 3, score: 1000 }), vi.fn());
+    expect(clearText(container).textContent).toContain("+40");
+    expect(clearScore(container).textContent).toContain("1000");
+  });
+
+  it("is hidden outside level-clear", () => {
+    const container = document.createElement("div");
+    renderScreens(container, makeState({ phase: "playing", level: 4, score: 120 }), vi.fn());
+    const card = container.querySelector(".screen-level-clear");
+    if (!card) throw new Error("missing .screen-level-clear");
+    expect(card.classList.contains("hidden")).toBe(true);
   });
 });

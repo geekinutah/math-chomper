@@ -12,6 +12,7 @@ interface ScreenRefs {
   title: HTMLElement; titleScores: HTMLElement;
   levelClear: HTMLElement;
   levelClearText: HTMLElement;
+  levelClearScore: HTMLElement;
   gameOver: HTMLElement;
   gameOverScore: HTMLElement;
   gameOverLevel: HTMLElement;
@@ -77,6 +78,9 @@ function buildScreens(
   const levelClearText = document.createElement("div");
   levelClearText.className = "mc-clear-text";
   levelClear.appendChild(levelClearText);
+  const levelClearScore = document.createElement("div");
+  levelClearScore.className = "mc-clear-score";
+  levelClear.appendChild(levelClearScore);
 
   const gameOver = document.createElement("div");
   gameOver.className = "screen screen-game-over";
@@ -127,7 +131,7 @@ function buildScreens(
 
   const r: ScreenRefs = {
     title, titleScores,
-    levelClear, levelClearText,
+    levelClear, levelClearText, levelClearScore,
     gameOver, gameOverScore, gameOverLevel,
     gameOverInitials, gameOverScores,
     paused,
@@ -212,7 +216,8 @@ export function renderScreens(
 
   if (state.phase === "level-clear") {
     const bonus = 25 + 5 * state.level;
-    refs.levelClearText.textContent = `Level Clear! +${bonus}`;
+    refs.levelClearText.textContent = `Level ${state.level} clear! +${bonus}`;
+    refs.levelClearScore.textContent = `Score ${state.score}`;
   }
   if (state.phase === "game-over") {
     refs.gameOverScore.textContent = `Score: ${state.score}`;
