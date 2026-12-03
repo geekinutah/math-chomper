@@ -176,14 +176,6 @@ renderAll(state);
 
 attachKeyboard(dispatch, () => state.phase);
 
-const onAdvanceKey = (e: KeyboardEvent): void => {
-  if (state.phase === "level-clear" && (e.key === " " || e.key === "Enter")) {
-    e.preventDefault();
-    dispatch({ type: "next-level" });
-  }
-};
-window.addEventListener("keydown", onAdvanceKey);
-
 createLoop(
   dispatch,
   (s) => {

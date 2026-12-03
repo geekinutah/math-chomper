@@ -15,44 +15,54 @@ const MOVE_KEYS: Record<string, Dir> = {
   D: "right",
 };
 
+export function keyAction(key: string, phase: Phase): Action | null {
+  const dir = MOVE_KEYS[key];
+  if (dir !== undefined) {
+    return phase === "playing" ? { type: "move", dir } : null;
+  }
+
+  if (key === " " || key === "Enter") {
+    if (phase === "playing") return { type: "eat" };
+    if (phase === "level-clear") return { type: "next-level" };
+    return null;
+  }
+
+  if (key === "Escape") {
+    if (phase === "playing") return { type: "pause" };
+    if (phase === "paused") return { type: "resume" };
+    return null;
+  }
+
+  if (key === "r" || key === "R") {
+    return phase === "game-over" ? { type: "restart" } : null;
+  }
+
+  return null;
+}
+
 export function attachKeyboard(
   dispatch: (action: Action) => void,
   getPhase: () => Phase
 ): () => void {
   function handler(e: KeyboardEvent): void {
+    if (e.repeat && (e.key === "Escape" || e.key === "r" || e.key === "R")) return;
+
+    // One phase read per keydown: the action cannot react to state its own dispatch changes.
     const phase = getPhase();
+    const action = keyAction(e.key, phase);
 
-    const dir = MOVE_KEYS[e.key];
-    if (dir !== undefined) {
+    if (
+      MOVE_KEYS[e.key] !== undefined ||
+      e.key === " " ||
+      e.key === "Enter" ||
+      e.key === "Escape"
+    ) {
       e.preventDefault();
-      if (phase === "playing") dispatch({ type: "move", dir });
-      return;
-    }
-
-    if (e.key === " " || e.key === "Enter") {
+    } else if ((e.key === "r" || e.key === "R") && phase === "game-over") {
       e.preventDefault();
-      if (phase === "playing") dispatch({ type: "eat" });
-      return;
     }
 
-    if (e.key === "Escape") {
-      if (e.repeat) return;
-      e.preventDefault();
-      if (phase === "playing") {
-        dispatch({ type: "pause" });
-      } else if (phase === "paused") {
-        dispatch({ type: "resume" });
-      }
-      return;
-    }
-
-    if (e.key === "r" || e.key === "R") {
-      if (e.repeat) return;
-      if (phase === "game-over") {
-        e.preventDefault();
-        dispatch({ type: "restart" });
-      }
-    }
+    if (action !== null) dispatch(action);
   }
 
   window.addEventListener("keydown", handler);
