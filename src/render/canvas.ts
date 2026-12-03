@@ -22,6 +22,9 @@ const CELL = 100;
 const BG = "#0d1110";
 const GRID_LINE = "#2a3a32";
 const TEXT = "#f4f1e8";
+const FLOAT_COLOR = "#3ddc6e";
+const FLOAT_LIFE_MS = 600;
+const FLOAT_RISE = 20;
 
 function cellRect(col: number, row: number): { x: number; y: number } {
   return { x: GRID_X + col * CELL, y: GRID_Y + row * CELL };
@@ -65,6 +68,21 @@ function drawCell(ctx: CanvasRenderingContext2D, cell: Cell, col: number, row: n
   }
 }
 
+function drawFloater(ctx: CanvasRenderingContext2D, state: GameState): void {
+  const lastEat = state.lastEat;
+  if (state.phase !== "playing" || lastEat === null) return;
+  const elapsed = state.simTime - lastEat.at;
+  if (elapsed < 0 || elapsed >= FLOAT_LIFE_MS) return;
+
+  const { x, y } = cellRect(lastEat.col, lastEat.row);
+  const rise = (FLOAT_RISE * elapsed) / FLOAT_LIFE_MS;
+  ctx.fillStyle = FLOAT_COLOR;
+  ctx.font = "20px monospace";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(`+${lastEat.points}`, x + CELL / 2, y + CELL / 2 - rise);
+}
+
 export function renderBoard(ctx: CanvasRenderingContext2D, state: GameState): void {
   ctx.fillStyle = BG;
   ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
@@ -86,4 +104,5 @@ export function renderBoard(ctx: CanvasRenderingContext2D, state: GameState): vo
     const rr = cellRect(state.refuge.pos.col, state.refuge.pos.row);
     drawRefuge(ctx, rr.x, rr.y, CELL);
   }
+  drawFloater(ctx, state);
 }
