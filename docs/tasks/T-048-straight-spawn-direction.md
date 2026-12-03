@@ -45,7 +45,7 @@ Import `legalSpawnDirs`, `spawnEnemy` from `@/game/spawn`; `createInitialState` 
 
 | # | Command | Expected result |
 |---|---------|-----------------|
-| 1 | `npm test 2>&1 \| rg "Tests \|Test Files "` | All pass. Baseline is 335; expect 335 + your new tests. |
+| 1 | `npm test 2>&1 \| rg "Tests \|Test Files "` | All pass. Baseline on the corrected branch is 349; expect 349 + your six new tests (355). (The original "335" predated the T-046/T-047 merges; corrected at integration.) |
 | 2 | `npm run typecheck` | Exit 0. |
 | 3 | `npm run build` | Exit 0. |
 | 4 | `git diff --name-only` | Only `src/game/spawn.ts` and `test/spawn-direction.test.ts`. |

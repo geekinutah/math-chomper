@@ -39,7 +39,7 @@ Index only. One line per item. The verifier or critic writes the item file in it
 | B-033 | Correct eats have no floating +10 / +15 feedback | Review 2026-11-09 | open (med) |
 | B-034 | Level clear always waits for a keypress; no 3-level breather card | Review 2026-11-09 | open (med) |
 | B-035 | "How to play" is inline on the title instead of a screen | Review 2026-11-09 | open (low) |
-| B-036 | Straight enemies always spawn facing down | Review 2026-11-09 | open (low) |
+| B-036 | Straight enemies always spawn facing down | Review 2026-11-09 | resolved (T-048: `legalSpawnDirs` + seeded straight spawn direction; 6 tests, 4 mutations; round 2 after a contract-test correction) |
 | B-037 | Title high-score strip shows 5 of the 8 stored scores | Review 2026-11-09 | open (low) |
 | B-038 | Two rule/board generation implementations; `board.ts` copies are test-only | Review 2026-11-09 | open (med) |
 | B-039 | `state.ts` and `tick.ts` import each other | Review 2026-11-09 | open (low) |
