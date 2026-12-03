@@ -63,6 +63,8 @@ Index only. One line per item. The verifier or critic writes the item file in it
 | B-058 | Floating score is drawn under the player in the player's own green | Critic 2026-12-03 | resolved (T-067: board text colour + fillStyle assertion) |
 | B-059 | Floating score still overlaps the player sprite; white on bright green is low contrast | T-067 | resolved (T-068: label starts above the sprite, `y < 270` assertion) |
 | B-060 | Initial canvas fill is `#000000`, not the palette background | T-067 | open (low) |
+| B-061 | Level-clear card is skipped instantly by the Space that clears the level | Critic 2026-12-03 | resolved (T-069: one `keyAction` per keydown; `onAdvanceKey` deleted; 7 tests + live check) |
+| B-062 | Keyboard wiring has no behavioral test; a re-added second keydown listener would be invisible to the gate | T-069 | open (low) |
 
 States: `open`, `accepted`, `resolved`, `declined`.
 

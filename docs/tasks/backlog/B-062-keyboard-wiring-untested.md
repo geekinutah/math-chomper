@@ -1,0 +1,7 @@
+# B-062 The keyboard wiring is covered only by a grep; a re-added `onAdvanceKey` listener keeps the suite green
+
+Found during: T-069
+Risk: medium (the play-level symptom of T-069 returns while every test still passes)
+Evidence: `test/input/keyboard.test.ts:2` imports only `keyAction`; nothing exercises `attachKeyboard` (`src/input/keyboard.ts:43`) or its registration in `src/main.ts:177`. In a disposable worktree at `daccf4e` I restored the exact block T-069 deleted (`onAdvanceKey` plus `window.addEventListener("keydown", onAdvanceKey)` after the `attachKeyboard` call in `main.ts`). `npm test` still reported `Test Files 38 passed (38) / Tests 421 passed (421)` and `npm run typecheck` exited 0. Re-adding that listener reinstates the original bug: the keyboard handler's `eat` dispatch flips the phase to `level-clear` synchronously, then the second window listener sees `level-clear` and dispatches `next-level` in the same keydown, so a Space clear never shows the card. Only acceptance row 5 (`grep -n "onAdvanceKey" src/main.ts`) stands between that regression and main.
+Direction: add a jsdom test (the harness exists, see `test/ui/screens.test.ts:1`) for `attachKeyboard`: a `dispatch` spy plus a mutable phase getter, asserting one dispatch per keydown, and a `dispatch` that flips the phase does not produce a second action. That covers the one-keydown-one-action invariant at the wiring level; the duplicate-listener case in `main.ts` still needs the static grep or a tiny `main.ts` wiring test.
+State: open
