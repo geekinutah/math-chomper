@@ -58,7 +58,7 @@ Index only. One line per item. The verifier or critic writes the item file in it
 | B-052 | Level-clear test does not assert `simTime` is held | T-050 | resolved (T-062: exact `simTime` assertion; mutation-confirmed) |
 | B-053 | `styles-scores.css` comment says the title strip is "top 5" | T-060 | open (low) |
 | B-054 | `rule-k.ts` comment still names the deleted `genRule` | T-058 | open (low) |
-| B-056 | `applyScale` is not re-run when the HUD appears | T-064 | open (med) |
+| B-056 | `applyScale` is not re-run when the HUD appears | T-064 | resolved (T-066: hoisted `applyScale` + HUD-change re-scale; live Playwright overflow check) |
 | B-057 | The level-clearing tick still spawns enemies and refuges; `next-level` leaves `pendingSpawnAt` set | T-065 | open (low) |
 
 States: `open`, `accepted`, `resolved`, `declined`.
