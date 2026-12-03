@@ -8,6 +8,7 @@ export type Settings = {
   modes: Record<GameMode, boolean>;
   mute: boolean;
   touch: TouchMode;
+  lastMode: GameMode;
 };
 
 export type ScoreEntry = {
@@ -76,7 +77,7 @@ function allModesOn(): Record<GameMode, boolean> {
 }
 
 function defaultSettings(): Settings {
-  return { band: "standard", modes: allModesOn(), mute: false, touch: "auto" };
+  return { band: "standard", modes: allModesOn(), mute: false, touch: "auto", lastMode: "multiples" };
 }
 
 export const DEFAULT_SETTINGS: Settings = defaultSettings();
@@ -106,6 +107,7 @@ export function loadSettings(): Settings {
     modes,
     mute: typeof obj.mute === "boolean" ? obj.mute : def.mute,
     touch: isTouchMode(obj.touch) ? obj.touch : def.touch,
+    lastMode: isGameMode(obj.lastMode) ? obj.lastMode : def.lastMode,
   };
 }
 

@@ -20,6 +20,7 @@ function makeSettings(overrides: Partial<Settings> = {}): Settings {
     modes: { ...allOn },
     mute: false,
     touch: "auto",
+    lastMode: "multiples",
     ...overrides,
   };
 }
@@ -119,6 +120,35 @@ describe("mode-select settings", () => {
     renderModeSelect(host, makeSettings({ band: "hard" }), onSelect, vi.fn());
     buttonByText(host, "Play").click();
     expect(onSelect).toHaveBeenCalledWith("multiples", "hard");
+  });
+
+  it("lastMode is the initial pick", () => {
+    const { host, onSelect } = mount(makeSettings({ lastMode: "factors" }));
+    buttonByText(host, "Play").click();
+    expect(onSelect).toHaveBeenCalledWith("factors", "standard");
+  });
+
+  it("a disabled lastMode falls back to the first enabled mode", () => {
+    const { host, onSelect } = mount(makeSettings({ lastMode: "factors", modes: { ...allOn, factors: false } }));
+    buttonByText(host, "Play").click();
+    expect(onSelect).toHaveBeenCalledWith("multiples", "standard");
+  });
+
+  it("a changed settings object re-seeds the mode from lastMode", () => {
+    const { host, onSelect } = mount(makeSettings({ lastMode: "multiples" }));
+    buttonByText(host, "Primes").click();
+    renderModeSelect(host, makeSettings({ lastMode: "factors" }), onSelect, vi.fn());
+    buttonByText(host, "Play").click();
+    expect(onSelect).toHaveBeenCalledWith("factors", "standard");
+  });
+
+  it("a same-object re-render keeps the tapped mode", () => {
+    const settings = makeSettings({ lastMode: "multiples" });
+    const { host, onSelect } = mount(settings);
+    buttonByText(host, "Primes").click();
+    renderModeSelect(host, settings, onSelect, vi.fn());
+    buttonByText(host, "Play").click();
+    expect(onSelect).toHaveBeenCalledWith("primes", "standard");
   });
 
   it("Back dispatches onBack and does not select a mode", () => {
