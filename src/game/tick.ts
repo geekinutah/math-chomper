@@ -1,5 +1,5 @@
 import type { GameState, Phase } from "./state";
-import { COLS, handleEnemyHit } from "./state";
+import { COLS, handleEnemyHit, reduce } from "./state";
 import { playerStepDelay, stepPos } from "./player";
 import type { Enemy, EnemyKind } from "./enemies";
 import { stepEnemy, sameCell } from "./enemies";
@@ -50,6 +50,12 @@ export function handleTick(
   action: { type: "tick"; dt: number },
   rng: () => number
 ): GameState {
+  if (state.phase === "level-clear") {
+    const clearTimer = state.clearTimer - action.dt * 1000;
+    if (clearTimer > 0) return { ...state, clearTimer };
+    return reduce({ ...state, clearTimer: 0 }, { type: "next-level" }, rng);
+  }
+
   if (state.phase !== "playing") return state;
 
   const dtMs = action.dt * 1000;
