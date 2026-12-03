@@ -53,6 +53,7 @@ describe("level clear auto-advance", () => {
     expect(after.playerPos).toEqual(clear.playerPos);
     expect(after.enemies[0].pos).toEqual(enemy.pos);
     expect(after.enemies[0].stepTimer).toBe(1);
+    expect(after.simTime).toBe(clear.simTime);
   });
 
   it("skipping is still immediate", () => {
