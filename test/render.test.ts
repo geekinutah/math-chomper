@@ -192,6 +192,8 @@ describe("render", () => {
     expect(floats).toHaveLength(1);
     expect(floats[0].args[1]).toBe(430);
     expect(floats[0].args[2]).toBeLessThan(300);
+    // Cell row 2 has y = 250, so the player circle's top is y = 270.
+    expect(floats[0].args[2]).toBeLessThan(270);
     // The player is drawn as a #3ddc6e circle at the cell centre, so the floater
     // must use the board text colour to stay legible over it.
     expect(floats[0].fillStyle).toBe("#f4f1e8");
