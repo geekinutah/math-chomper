@@ -17,7 +17,7 @@ Source: B-036 (backlog, post-T-045 review). §9:228: a straight enemy "On spawn,
 export function legalSpawnDirs(pos: PlayerPos): Dir[]
 ```
 
-It returns the cardinal directions whose next cell is inside the 6×5 board, in the fixed order `["up", "down", "left", "right"]`. It filters, it does not throw: any cell has at least one legal direction because the board is larger than 1×1.
+It returns the cardinal directions whose next cell is inside the 6×5 board, in the fixed order `["up", "down", "left", "right"]`. "Legal" is the same in-bounds test `stepStraight` uses (§9: move if the next cell is in bounds and not a refuge). It filters, it does not throw: any cell has at least one legal direction because the board is larger than 1×1. A mid-edge cell has three in-bounds neighbours; that is expected, not a bug.
 
 2. `spawnEnemy` chooses `dir` for a `straight` enemy uniformly at random from `legalSpawnDirs(pos)` using the passed `rng`, with `?? "down"` as the type-safe fallback (the helper never returns empty, but avoid a non-null assertion).
 3. Other kinds (`shy`, `eater`, `rewriter`, `chaser`) ignore `dir`; keep `dir: "down"` for them so the change is minimal and existing tests stay valid.
@@ -36,7 +36,7 @@ Import `legalSpawnDirs`, `spawnEnemy` from `@/game/spawn`; `createInitialState` 
 
 1. **Top-left corner.** `legalSpawnDirs({ col: 0, row: 0 })` equals `["down", "right"]` (order fixed by the helper).
 2. **Bottom-right corner.** `legalSpawnDirs({ col: 5, row: 4 })` equals `["up", "left"]`.
-3. **Single-edge cells.** `legalSpawnDirs({ col: 3, row: 0 })` → `["down"]`; `{ col: 3, row: 4 }` → `["up"]`; `{ col: 0, row: 2 }` → `["right"]`; `{ col: 5, row: 2 }` → `["left"]`.
+3. **Mid-edge cells (corrected 2026-12-03 — the original row was wrong).** "Legal" means in-bounds, per §9's step rule; a mid-edge cell on a 6×5 board has three in-bounds neighbours. `legalSpawnDirs({ col: 3, row: 0 })` → `["down", "left", "right"]`; `{ col: 3, row: 4 }` → `["up", "left", "right"]`; `{ col: 0, row: 2 }` → `["up", "down", "right"]`; `{ col: 5, row: 2 }` → `["up", "down", "left"]`. (The original contract said `["down"]` etc.; that was an error — those cells are not corners. Adjudicated in favour of the prose and `B-036`'s "keep the first step legal", which is a bounds rule, not an inward rule. Do not add an "always head inward" preference: §9 does not ask for one.)
 4. **All four directions are reachable at spawn.** The union of `legalSpawnDirs` over the four corners equals `["up", "down", "left", "right"]` as a set (proves a straight spawn can face any direction; do not rely on a random sweep for this).
 5. **Every straight spawn faces a legal direction.** With `seededRng(2026)`, call `spawnEnemy("straight", createInitialState(), rng)` 200 times. For every non-null enemy: `legalSpawnDirs(enemy.pos)` contains `enemy.dir`. Assert that at least two distinct directions occurred across the 200 (the old constant `"down"` fails this).
 6. **Non-straight kinds keep `dir: "down"`.** For each of `"shy"`, `"eater"`, `"rewriter"`, `"chaser"`: `spawnEnemy(kind, createInitialState(), seededRng(7))` yields `dir === "down"`.

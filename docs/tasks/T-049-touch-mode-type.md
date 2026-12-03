@@ -37,14 +37,14 @@ Do not edit `src/storage.ts`, `src/main.ts`, `PRODUCT_SPEC.md`, `STATUS.md`, or 
 | 1 | `npm run typecheck` | Exit 0. |
 | 2 | `npm run build` | Exit 0. |
 | 3 | `npm test` | All pass, unchanged count (335 on this base; no test behavior changes). |
-| 4 | `grep -rn "type TouchMode" src/` | Exactly one match, and it is `src/storage.ts:4`. |
+| 4 | `grep -rnE "^(export )?type TouchMode" src/` | Exactly one match, and it is `src/storage.ts:4`. (The literal pattern `type TouchMode` also matches the import member `type TouchMode,` in `src/main.ts:27`; anchor the pattern so the criterion measures declarations, not imports. Contract corrected at integration after the implementer flagged it — the implementation is unaffected.) |
 | 5 | `grep -n "T-023" src/input/touch.ts` | No match (stale comment gone). |
 | 6 | `git diff --name-only` | Only `src/input/touch.ts`. |
 | 7 | `wc -l src/input/touch.ts` | Under 250. |
 
 ## Red evidence to capture
 
-Before the edit, run `grep -rn "type TouchMode" src/` and paste the two matches (`src/storage.ts:4`, `src/input/touch.ts:6`). After the edit, paste the single match.
+Before the edit, run `grep -rnE "^(export )?type TouchMode" src/` and paste the two matches (`src/storage.ts:4`, `src/input/touch.ts:6`). After the edit, paste the single match.
 
 ## Edges
 
