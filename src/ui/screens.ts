@@ -205,7 +205,7 @@ export function renderScreens(
 
   if (onTitle && ss === "mode-select") {
     renderModeSelect(
-      refs.modeSelectHost,
+      refs.modeSelectHost, settings ?? DEFAULT_SETTINGS,
       (mode, band) => refs.onModeSelect?.(mode, band),
       () => refs.onOpenSubScreen?.("none"),
     );

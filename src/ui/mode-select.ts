@@ -1,5 +1,6 @@
 import type { Mode } from "@/rules/types";
 import type { BandName } from "@/content/bands";
+import type { Settings } from "@/storage";
 
 export type GameMode = Mode | "challenge";
 
@@ -33,6 +34,7 @@ interface ModeSelectRefs {
   bandBtns: Record<BandName, HTMLButtonElement>;
   mode: GameMode;
   band: BandName;
+  settings?: Settings;
   onModeSelect?: (mode: GameMode, band: BandName) => void;
   onBack?: () => void;
 }
@@ -45,6 +47,19 @@ function makeChoiceButton(label: string, onClick: () => void): HTMLButtonElement
   btn.textContent = label;
   btn.addEventListener("click", onClick);
   return btn;
+}
+
+function enabledModes(settings: Settings): Record<GameMode, boolean> {
+  const modes = { ...settings.modes };
+  if (!GAME_MODES.some((m) => modes[m.id])) {
+    for (const m of GAME_MODES) modes[m.id] = true;
+  }
+  return modes;
+}
+
+function firstEnabled(enabled: Record<GameMode, boolean>): GameMode {
+  const choice = GAME_MODES.find((m) => enabled[m.id]);
+  return choice ? choice.id : "multiples";
 }
 
 function applyHighlights(r: ModeSelectRefs): void {
@@ -72,6 +87,7 @@ function buildModeSelect(container: HTMLElement): ModeSelectRefs {
     const btn = makeChoiceButton(m.label, () => {
       const r = modeSelectRefs.get(container);
       if (!r) return;
+      if (r.modeBtns[m.id].disabled) return;
       r.mode = m.id;
       applyHighlights(r);
     });
@@ -129,12 +145,26 @@ function buildModeSelect(container: HTMLElement): ModeSelectRefs {
 
 export function renderModeSelect(
   container: HTMLElement,
+  settings: Settings,
   onModeSelect: (mode: GameMode, band: BandName) => void,
   onBack: () => void,
 ): void {
   let refs = modeSelectRefs.get(container);
   if (!refs) {
     refs = buildModeSelect(container);
+  }
+  const enabled = enabledModes(settings);
+  for (const m of GAME_MODES) {
+    const btn = refs.modeBtns[m.id];
+    btn.disabled = !enabled[m.id];
+    btn.classList.toggle("mc-choice-disabled", !enabled[m.id]);
+  }
+  if (!enabled[refs.mode]) {
+    refs.mode = firstEnabled(enabled);
+  }
+  if (refs.settings !== settings) {
+    refs.band = settings.band;
+    refs.settings = settings;
   }
   refs.onModeSelect = onModeSelect;
   refs.onBack = onBack;
