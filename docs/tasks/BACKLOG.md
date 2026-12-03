@@ -35,7 +35,7 @@ Index only. One line per item. The verifier or critic writes the item file in it
 | B-029 | Reserve lives are granted but never consumed | Review 2026-11-09 | resolved (T-046: reserve-first consumption, 6 tests, mutation-confirmed; 341 tests) |
 | B-030 | Settings band + "modes enabled" controls have no effect | Review 2026-11-09 | resolved (T-047: mode select reads settings band + enabled modes, fail-open; 11 tests, 3 mutations; 343 tests) |
 | B-031 | Mode select does not remember the last choice across reloads | Review 2026-11-09 | open (med) |
-| B-032 | Canvas never scales below 960 px; board clipped on phones | Review 2026-11-09 | open (high) |
+| B-032 | Canvas never scales below 960 px; board clipped on phones | Review 2026-11-09 | resolved (T-051: `computeScale` whole-step ≥1× / fractional below; 6 tests, 3 mutations; §12 amendment proposed as STATUS #9) |
 | B-033 | Correct eats have no floating +10 / +15 feedback | Review 2026-11-09 | open (med) |
 | B-034 | Level clear always waits for a keypress; no 3-level breather card | Review 2026-11-09 | open (med) |
 | B-035 | "How to play" is inline on the title instead of a screen | Review 2026-11-09 | open (low) |
@@ -51,6 +51,7 @@ Index only. One line per item. The verifier or critic writes the item file in it
 | B-045 | Stale task branches and worktrees remain after completion | Review 2026-11-09 | resolved (2026-12-03: every named local/remote branch merged-and-deleted or confirmed superseded; `main` is the only branch, one worktree) |
 | B-046 | Phase 6 was marked complete without the mobile/settings checks it requires | Review 2026-11-09 | open (med) |
 | B-047 | Reserve-life hit-sound wiring in `main.ts` is untested | T-046 | open (low) |
+| B-048 | Touch d-pad overlaps the playfield on short/landscape phone viewports | T-051 | open (med) |
 
 States: `open`, `accepted`, `resolved`, `declined`.
 
