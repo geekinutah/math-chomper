@@ -1,4 +1,4 @@
-import type { GameState, PlayerPos } from "@/game/state";
+import type { Dir, GameState, PlayerPos } from "@/game/state";
 import { COLS, ROWS } from "@/game/state";
 import type { Enemy, EnemyKind, Refuge } from "./enemies";
 
@@ -61,6 +61,24 @@ function pickRandom<T>(items: T[], rng: () => number): T | null {
   return items[Math.floor(rng() * items.length)];
 }
 
+const SPAWN_DIR_ORDER: readonly Dir[] = ["up", "down", "left", "right"];
+
+const DIR_OFFSETS: Record<Dir, { dc: number; dr: number }> = {
+  up: { dc: 0, dr: -1 },
+  down: { dc: 0, dr: 1 },
+  left: { dc: -1, dr: 0 },
+  right: { dc: 1, dr: 0 },
+};
+
+export function legalSpawnDirs(pos: PlayerPos): Dir[] {
+  return SPAWN_DIR_ORDER.filter((dir) => {
+    const { dc, dr } = DIR_OFFSETS[dir];
+    const col = pos.col + dc;
+    const row = pos.row + dr;
+    return col >= 0 && col < COLS && row >= 0 && row < ROWS;
+  });
+}
+
 export function spawnEnemy(kind: EnemyKind, state: GameState, rng: () => number): Enemy | null {
   const blocked = new Set<string>();
   const key = (p: PlayerPos) => `${p.col},${p.row}`;
@@ -72,7 +90,8 @@ export function spawnEnemy(kind: EnemyKind, state: GameState, rng: () => number)
   const pos = pickRandom(edges, rng);
   if (!pos) return null;
 
-  return { id: 0, kind, pos, dir: "down", stepTimer: enemyStepDelay(state.level) };
+  const dir = kind === "straight" ? (pickRandom(legalSpawnDirs(pos), rng) ?? "down") : "down";
+  return { id: 0, kind, pos, dir, stepTimer: enemyStepDelay(state.level) };
 }
 
 export function spawnRefuge(state: GameState, simTime: number, rng: () => number): Refuge | null {
