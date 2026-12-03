@@ -70,6 +70,7 @@ Ledger for contracted work. The controller updates this file. Other roles do not
 | T-066 | HUD Rescale (B-056) | 6 | done | 1 | — | no |
 | T-067 | Floater Visibility (critic) | 6 | done | 1 | — | no |
 | T-068 | Floater Above Player (B-059) | 6 | done | 1 | — | no |
+| T-069 | One Keydown, One Action (critic) | 6 | in progress | 1 | ../math-chomper-worktrees/t-069-one-keydown | no |
 
 States: `todo`, `in progress`, `verifying`, `done`, `blocked`.
 
