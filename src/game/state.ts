@@ -178,7 +178,9 @@ function handleEat(state: GameState, rng: () => number): GameState {
 }
 
 export function handleEnemyHit(state: GameState, rng: () => number): GameState {
-  const lives = state.lives - 1;
+  const spendReserve = state.reserveLives > 0;
+  const lives = spendReserve ? state.lives : state.lives - 1;
+  const reserveLives = spendReserve ? state.reserveLives - 1 : state.reserveLives;
   if (lives <= 0) {
     return { ...state, ...IDLE_STEP, lives: 0, streak: 0, freezeTimer: 700, phase: "game-over" };
   }
@@ -190,7 +192,7 @@ export function handleEnemyHit(state: GameState, rng: () => number): GameState {
     for (let c = 0; c < COLS; c++)
       if (!blocked.has(`${c},${r}`)) cells.push({ col: c, row: r });
   const pos = cells.length > 0 ? cells[Math.floor(rng() * cells.length)] : CENTER;
-  return { ...state, ...IDLE_STEP, lives, streak: 0, freezeTimer: 700, playerPos: pos };
+  return { ...state, ...IDLE_STEP, lives, reserveLives, streak: 0, freezeTimer: 700, playerPos: pos };
 }
 
 export function reduce(state: GameState, action: Action, rng?: () => number): GameState {
