@@ -57,6 +57,7 @@ Index only. One line per item. The verifier or critic writes the item file in it
 | B-051 | Mode-select start-run choice save in `main.ts` is untested end-to-end | T-055 | open (low) |
 | B-052 | Level-clear test does not assert `simTime` is held | T-050 | open (low) |
 | B-053 | `styles-scores.css` comment says the title strip is "top 5" | T-060 | open (low) |
+| B-054 | `rule-k.ts` comment still names the deleted `genRule` | T-058 | open (low) |
 
 States: `open`, `accepted`, `resolved`, `declined`.
 
