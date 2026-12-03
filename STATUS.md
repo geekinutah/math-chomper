@@ -65,8 +65,9 @@ Ledger for contracted work. The controller updates this file. Other roles do not
 | T-061 | Clear-Score CSS (B-050) | — | done | 1 | — | no |
 | T-062 | Level-Clear simTime Assertion (B-052) | — | done | 1 | — | no |
 | T-063 | Floating Score (B-033) | 6 | done | 1 | — | no |
-| T-064 | Touch Reserve (B-048) | 6 | in progress | 1 | ../math-chomper-worktrees/t-064-touch-reserve | no |
+| T-064 | Touch Reserve (B-048) | 6 | done | 1 | — | no |
 | T-065 | Enemy-Cleared Pause (B-049) | 6 | in progress | 1 | ../math-chomper-worktrees/t-065-enemy-cleared-pause | no |
+| T-066 | HUD Rescale (B-056) | 6 | in progress | 1 | ../math-chomper-worktrees/t-066-hud-rescale | no |
 
 States: `todo`, `in progress`, `verifying`, `done`, `blocked`.
 
