@@ -28,6 +28,11 @@ Source: B-034 (backlog, post-T-045 review). §8: "Level advance: all current mat
 - `src/game/state.ts` — field, init, `IDLE_STEP`, `handleEat` pause assignment.
 - `src/game/tick.ts` — the level-clear countdown branch.
 - `test/state/level-clear.test.ts` (new) — the tests below.
+- `test/test-helpers.ts` — add `clearTimer: 0` to the full `GameState` fixture (required field; corrected at integration 2026-12-03).
+- `test/enemies.test.ts` — add `clearTimer: 0` to its full `GameState` fixture.
+- `test/render.test.ts` — add `clearTimer: 0` to its full `GameState` fixture.
+
+The three fixture files were added by controller correction: a required field on `GameState` invalidates every full object literal, and those three files contain one. Adding only the default line there is in scope; do not change any assertion in those files.
 
 Do **not** edit `src/main.ts` (the loop already dispatches `tick` every frame in every phase), `src/ui/screens.ts` (T-052/T-056), `PRODUCT_SPEC.md`, `STATUS.md`, or `docs/tasks/BACKLOG.md`.
 
@@ -47,12 +52,12 @@ Use `makeState`, `boardWithCell`, `seededRng` from `../test-helpers`, and `reduc
 
 | # | Command | Expected result |
 |---|---------|-----------------|
-| 1 | `npm test 2>&1 \| rg "Tests \|Test Files "` | All pass. Baseline on this branch is 349; expect 349 + your new tests. |
+| 1 | `npm test 2>&1 \| rg "Tests \|Test Files "` | All pass. Rebase onto current `origin/main` first (367 tests at claim time); expect that baseline + your seven new tests. |
 | 2 | `npm run typecheck` | Exit 0. |
 | 3 | `npm run build` | Exit 0. |
-| 4 | `git diff --name-only` | Only `src/game/state.ts`, `src/game/tick.ts`, `test/state/level-clear.test.ts`. |
+| 4 | `git diff --name-only origin/main` | Only `src/game/state.ts`, `src/game/tick.ts`, `test/state/level-clear.test.ts`, `test/test-helpers.ts`, `test/enemies.test.ts`, `test/render.test.ts` (the last three add one fixture line each). |
 | 5 | `wc -l src/game/state.ts src/game/tick.ts test/state/level-clear.test.ts` | All under 250. `state.ts` must be ≤249. |
-| 6 | `git diff -- test/state/eat.test.ts test/tick/*.test.ts` | Empty — existing tests are not edited. |
+| 6 | `git diff origin/main -- test/state/eat.test.ts test/tick/*.test.ts` | Empty — existing behavior tests are not edited. |
 
 ## Red evidence to capture
 
@@ -68,3 +73,5 @@ Write test 1 first: against the unmodified code `clearTimer` does not exist / is
 ## Out of scope
 
 The card's score/level text (T-056), `main.ts`, `screens.ts`, the every-3-level visual distinction beyond duration, and every other backlog item.
+
+**Known adjacent gap (do not fix here):** `src/game/tick.ts:113-128` also enters `level-clear` when an eater/rewriter clears the last match, and that path does not set `clearTimer`, so an enemy-cleared level advances with no pause. §8 says the short pause applies to "all current matches eaten (by player or by an eater-enemy)". The verifier will file this as a backlog item; a follow-up contract will set the same pause on those paths. Leave it alone in T-050.
