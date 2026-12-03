@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it, vi } from "vitest";
+import type { ScoreEntry } from "@/storage";
 import { renderScreens } from "@/ui/screens";
 import { makeState } from "../test-helpers";
 import { buttonByText } from "./dom";
@@ -112,6 +113,40 @@ describe("screens dispatch", () => {
     renderScreens(container, makeState({ phase: "game-over" }), vi.fn());
     expect(titleScreen(container).classList.contains("hidden")).toBe(true);
     expect(overScreen(container).classList.contains("hidden")).toBe(false);
+  });
+});
+
+describe("title score strip", () => {
+  function entry(i: number): ScoreEntry {
+    return { name: `P${i}`, mode: "multiples", band: "standard", score: 1000 - i, level: 1 };
+  }
+
+  function visibleRows(container: HTMLElement): number {
+    const strip = container.querySelector(".mc-title-scores");
+    if (!strip) throw new Error("missing .mc-title-scores");
+    return [...strip.querySelectorAll(".mc-score-row")].filter(
+      (row) => !row.classList.contains("hidden"),
+    ).length;
+  }
+
+  it("shows all eight stored scores", () => {
+    const container = document.createElement("div");
+    const scores = Array.from({ length: 8 }, (_, i) => entry(i));
+    renderScreens(
+      container, makeState({ phase: "title" }), vi.fn(),
+      "none", undefined, undefined, undefined, undefined, undefined, scores,
+    );
+    expect(visibleRows(container)).toBe(8);
+  });
+
+  it("shows exactly the three stored scores with no padding", () => {
+    const container = document.createElement("div");
+    const scores = Array.from({ length: 3 }, (_, i) => entry(i));
+    renderScreens(
+      container, makeState({ phase: "title" }), vi.fn(),
+      "none", undefined, undefined, undefined, undefined, undefined, scores,
+    );
+    expect(visibleRows(container)).toBe(3);
   });
 });
 

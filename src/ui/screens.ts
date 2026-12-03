@@ -191,7 +191,7 @@ export function renderScreens(
   show(refs.levelClear, state.phase === "level-clear");
 
   if (onTitle && ss === "none") {
-    renderScoreList(refs.titleScores, (scores ?? []).slice(0, 5)); show(refs.titleScores, true);
+    renderScoreList(refs.titleScores, (scores ?? []).slice(0, MAX_SCORES)); show(refs.titleScores, true);
   }
 
   if (onTitle && ss === "mode-select") {
