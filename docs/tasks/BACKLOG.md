@@ -49,7 +49,7 @@ Index only. One line per item. The verifier or critic writes the item file in it
 | B-043 | `defaultRng` is mutable module-level state in the reducer layer | Review 2026-11-09 | open (low) |
 | B-044 | Small factors/multiples targets force duplicate matching cells | Review 2026-11-09 | open (low) |
 | B-045 | Stale task branches and worktrees remain after completion | Review 2026-11-09 | resolved (2026-12-03: every named local/remote branch merged-and-deleted or confirmed superseded; `main` is the only branch, one worktree) |
-| B-046 | Phase 6 was marked complete without the mobile/settings checks it requires | Review 2026-11-09 | open (med) |
+| B-046 | Phase 6 was marked complete without the mobile/settings checks it requires | Review 2026-11-09 | resolved (2026-12-03: two full critic passes; 390 px/settings/pause/mute/8-row verified; level-clear card bug fixed by T-069; final critic MET) |
 | B-047 | Reserve-life hit-sound wiring in `main.ts` is untested | T-046 | resolved (T-059: pure `soundForTransition` + 8 tests, 6 mutations; `main.ts` dispatch mapping remains inspection-only) |
 | B-048 | Touch d-pad overlaps the playfield on short/landscape phone viewports | T-051 | resolved (T-064: 190 px reserve + body padding when touch visible; 4 tests; 390x844 arithmetic) |
 | B-049 | Enemy-cleared level enters `level-clear` with no pause (`tick.ts` does not set `clearTimer`) | T-050 | resolved (T-065: shared `clearPauseMs`; both the eater and rewriter paths set `clearTimer`; 6 tests, 5 mutations) |

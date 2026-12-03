@@ -1,5 +1,9 @@
 # Phase 6 critic — 2026-12-03
 
+## Final result: MET (after T-069)
+
+Two passes. The first completed pass on `b669ca1` reported **NOT MET** on one objective: a Space clear skipped the level-clear card (the eat keydown and the skip listener fired on the same event). T-069 fixed it (one `keyAction` per keydown). The final re-check on `187f26b` reports **MET**: the card appeared 9 ms after the clearing eat and stayed **901 ms** ("Level 1 clear! +30" / "Score 75"), then auto-advanced; a second Space while the card was up hid it ~11 ms later and advanced exactly one level. Spot-checks: the floater renders above the sprite (+10 at y=257 on a cell centred at 300), and at 390×844 `scrollWidth === clientWidth`, with the d-pad clear of `#board-wrap`. The earlier pass's pause, mute, 8-row strip, empty/wrong eat, game-over, 390 px and build-artifact results stand.
+
 ## Result: NOT MET (candidate `b669ca1`), then the blocker was fixed in T-069
 
 One critic pass, completed after a step-limit resume. Worktree `critic-phase6-recovered` at `b669ca1`; dev server on port 5199.
