@@ -36,7 +36,7 @@ Index only. One line per item. The verifier or critic writes the item file in it
 | B-030 | Settings band + "modes enabled" controls have no effect | Review 2026-11-09 | resolved (T-047: mode select reads settings band + enabled modes, fail-open; 11 tests, 3 mutations; 343 tests) |
 | B-031 | Mode select does not remember the last choice across reloads | Review 2026-11-09 | resolved (T-055: `settings.lastMode` + start-run save; 7 tests, 5 mutations; end-to-end save glue untested → B-051) |
 | B-032 | Canvas never scales below 960 px; board clipped on phones | Review 2026-11-09 | resolved (T-051: `computeScale` whole-step ≥1× / fractional below; 6 tests, 3 mutations; §12 amendment proposed as STATUS #9) |
-| B-033 | Correct eats have no floating +10 / +15 feedback | Review 2026-11-09 | open (med) |
+| B-033 | Correct eats have no floating +10 / +15 feedback | Review 2026-11-09 | resolved (T-063: `lastEat` + canvas floater, 600 ms rise; 7 tests, 7 mutations) |
 | B-034 | Level clear always waits for a keypress; no 3-level breather card | Review 2026-11-09 | resolved (T-050: 900 ms auto-advance, 1000 ms every third level, skip unchanged; T-056: card shows the run score; 11 tests, 11 mutations total) |
 | B-035 | "How to play" is inline on the title instead of a screen | Review 2026-11-09 | resolved (T-052: `src/ui/how-to-play.ts` + title sub-screen; 6 tests, 4 mutations) |
 | B-036 | Straight enemies always spawn facing down | Review 2026-11-09 | resolved (T-048: `legalSpawnDirs` + seeded straight spawn direction; 6 tests, 4 mutations; round 2 after a contract-test correction) |
