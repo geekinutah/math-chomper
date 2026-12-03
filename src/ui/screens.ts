@@ -4,17 +4,9 @@ import type { ScoreEntry } from "@/storage";
 import { renderModeSelect, type GameMode } from "@/ui/mode-select";
 import { renderSettings, DEFAULT_SETTINGS, type Settings } from "@/ui/settings";
 import { renderInitialsEntry, renderScoreList, MAX_SCORES } from "@/ui/scores";
+import { renderHowToPlay } from "@/ui/how-to-play";
 
-export type SubScreen = "none" | "mode-select" | "settings";
-
-const HOW_TO_PLAY: readonly string[] = [
-  "Arrow keys or WASD to move.",
-  "Space or Enter to eat.",
-  "Eat only what the rule names.",
-  "Wrong eats cost a life.",
-  "Enemies hurt you.",
-  "Clear all matches to advance.",
-];
+export type SubScreen = "none" | "mode-select" | "settings" | "how-to-play";
 
 interface ScreenRefs {
   title: HTMLElement; titleScores: HTMLElement;
@@ -27,6 +19,7 @@ interface ScreenRefs {
   paused: HTMLElement;
   modeSelectHost: HTMLElement;
   settingsHost: HTMLElement;
+  howToPlayHost: HTMLElement;
   scoreEntered: boolean; initialsShown: boolean;
   displayScores: ScoreEntry[] | null;
   onAction: (a: Action) => void;
@@ -67,6 +60,10 @@ function buildScreens(
     }
   });
   title.appendChild(playBtn);
+  const howToBtn = makeButton("How to play", () => {
+    screenRefs.get(container)?.onOpenSubScreen?.("how-to-play");
+  });
+  title.appendChild(howToBtn);
   const settingsBtn = makeButton("Settings", () => {
     screenRefs.get(container)?.onOpenSubScreen?.("settings");
   });
@@ -74,20 +71,6 @@ function buildScreens(
   const titleScores = document.createElement("div");
   titleScores.className = "mc-title-scores hidden";
   title.appendChild(titleScores);
-  const howTo = document.createElement("div");
-  howTo.className = "mc-howto";
-  const howToHeading = document.createElement("div");
-  howToHeading.textContent = "How to Play";
-  howTo.appendChild(howToHeading);
-  const howToList = document.createElement("ul");
-  howToList.className = "mc-howto-lines";
-  for (const line of HOW_TO_PLAY) {
-    const li = document.createElement("li");
-    li.textContent = line;
-    howToList.appendChild(li);
-  }
-  howTo.appendChild(howToList);
-  title.appendChild(howTo);
 
   const levelClear = document.createElement("div");
   levelClear.className = "screen screen-level-clear";
@@ -137,8 +120,10 @@ function buildScreens(
   modeSelectHost.className = "mc-subscreen hidden";
   const settingsHost = document.createElement("div");
   settingsHost.className = "mc-subscreen hidden";
+  const howToPlayHost = document.createElement("div");
+  howToPlayHost.className = "mc-subscreen hidden";
 
-  container.append(title, levelClear, gameOver, paused, modeSelectHost, settingsHost);
+  container.append(title, levelClear, gameOver, paused, modeSelectHost, settingsHost, howToPlayHost);
 
   const r: ScreenRefs = {
     title, titleScores,
@@ -148,6 +133,7 @@ function buildScreens(
     paused,
     modeSelectHost,
     settingsHost,
+    howToPlayHost,
     scoreEntered: false, initialsShown: false,
     displayScores: null,
     onAction,
@@ -195,6 +181,7 @@ export function renderScreens(
   show(refs.title, onTitle && ss === "none");
   show(refs.modeSelectHost, onTitle && ss === "mode-select");
   show(refs.settingsHost, onTitle && ss === "settings");
+  show(refs.howToPlayHost, onTitle && ss === "how-to-play");
   show(refs.paused, state.phase === "paused");
   show(refs.gameOver, state.phase === "game-over");
   show(refs.levelClear, state.phase === "level-clear");
@@ -218,6 +205,9 @@ export function renderScreens(
       () => refs.onResetScores?.(),
       () => refs.onOpenSubScreen?.("none"),
     );
+  }
+  if (onTitle && ss === "how-to-play") {
+    renderHowToPlay(refs.howToPlayHost, () => refs.onOpenSubScreen?.("none"));
   }
 
   if (state.phase === "level-clear") {
