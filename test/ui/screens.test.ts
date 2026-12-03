@@ -61,6 +61,33 @@ describe("screens dispatch", () => {
     expect(onAction).not.toHaveBeenCalled();
   });
 
+  it("title How to play opens the how-to-play sub-screen", () => {
+    const container = document.createElement("div");
+    const onAction = vi.fn();
+    const onOpenSubScreen = vi.fn();
+    renderScreens(container, makeState({ phase: "title" }), onAction, "none", undefined, onOpenSubScreen);
+    buttonByText(titleScreen(container), "How to play").click();
+    expect(onOpenSubScreen).toHaveBeenCalledWith("how-to-play");
+  });
+
+  it("title screen does not show the how-to-play lines", () => {
+    const container = document.createElement("div");
+    renderScreens(container, makeState({ phase: "title" }), vi.fn(), "none");
+    expect(titleScreen(container).querySelectorAll(".mc-howto-lines li")).toHaveLength(0);
+  });
+
+  it("how-to-play sub-screen shows its content and Back returns to none", () => {
+    const container = document.createElement("div");
+    const onOpenSubScreen = vi.fn();
+    renderScreens(container, makeState({ phase: "title" }), vi.fn(), "how-to-play", undefined, onOpenSubScreen);
+    const screen = container.querySelector(".screen-how-to-play");
+    if (!screen) throw new Error("missing .screen-how-to-play");
+    expect(screen.classList.contains("hidden")).toBe(false);
+    expect(screen.querySelectorAll(".mc-howto-lines li")).toHaveLength(6);
+    buttonByText(screen, "Back").click();
+    expect(onOpenSubScreen).toHaveBeenCalledWith("none");
+  });
+
   it("title phase shows .screen-title and hides .screen-game-over", () => {
     const container = document.createElement("div");
     renderScreens(container, makeState({ phase: "title" }), vi.fn());
