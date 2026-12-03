@@ -80,11 +80,11 @@ Ship these instead:
 - **Grid stays 6×5.** A wider or taller board is worse on a phone and slower to scan. Do not "modernize" the grid.
 - **Eat stays explicit.** Moving onto a cell does not eat it. Space, Enter, or a tap on the occupied cell eats. Auto-eat makes pathing through a wrong cell lethal, which is a bad lesson.
 - **3 lives**, plus up to 2 in reserve (5 total). A wrong eat or an enemy hit costs one. Three on the HUD reads instantly; four looked like leftover Apple II UI.
-- **+10** for every correct eat, at every level. Floating `+10` on the cell.
+- **+10** for every correct eat, at every level. Floating `+10` on the cell, above the player sprite so it is legible at the moment of the eat.
 - **Streak:** 3 correct eats in a row without a miss or a hit, then each further correct eat in that streak is +15 instead of +10. A miss, a hit, or a level change resets the streak. No point penalty on a miss.
 - **Level clear:** +25, plus +5 per level number. Level 4 clear is +45.
 - **Extra life** at every 1,000 points, one-shot per threshold (1,000, 2,000, 3,000…). Reserve caps at 2.
-- **Run shape:** endless until lives hit 0. Every 3 levels, a one-second breather card with the score, skippable with Space. Not a cutscene.
+- **Run shape:** endless until lives hit 0. Every 3 levels, a one-second breather card with the score, skipped by a Space press that did not itself clear the board (a keyboard clear still shows the card). Not a cutscene.
 - **High scores:** top 8, name up to 8 letters, mode, band, score, level reached. `localStorage` key `mathchomper.scores.v1`.
 
 ### Enemies
@@ -217,7 +217,7 @@ Inside a run:
 
 Primes mode ignores `k` and uses the band's number range. Do not put primes above 100 in v1. Composites that fool people must appear on purpose once the range allows: 1, 9, 15, 21, 25, 27, 33, 35, 49, 51, 57, 77, 91.
 
-Level advance: all current matches eaten (by player or by an eater-enemy). Short pause, score popup, next board. Same mode, new `k`, except Challenge, which changes mode.
+Level advance: all current matches eaten (by player or by an eater-enemy). A 0.9 s card shows the clear bonus and the running score (1.0 s at levels 3, 6, 9…), then the next board; the card is skipped only by a Space press that did not itself clear the board. Same mode, new `k`, except Challenge, which changes mode.
 
 Game over: lives reach 0. Show score, offer initials if it qualifies for the local top 8, then menu.
 
@@ -264,7 +264,7 @@ No cutscenes in v1.
 
 ## 12. Presentation
 
-- Canvas internal resolution 960×600, integer-scaled to fit the window. Crisp pixels, `imageSmoothingEnabled = false` if sprites are used.
+- Canvas internal resolution 960×600, whole-step-scaled up to fit the window; below 960×600 the CSS size scales fractionally so the full board and HUD fit. Crisp pixels, `imageSmoothingEnabled = false` if sprites are used.
 - Palette: near-black background `#0d1110`, grid lines `#2a3a32`, player `#3ddc6e`, numbers `#f4f1e8`. Enemy colors fixed: straight `#e23d3d`, shy `#4aa3ff`, eater `#b06bff`, rewriter `#e0a045`, chaser `#f2e14a`.
 - Font: a bundled pixel/monospace face for numbers, or `ui-monospace` if no font is vendored. Do not depend on a network font.
 - v1 art may be vector-drawn on canvas (circles, eyes, mouths). Do not download or trace MECC sprites.
