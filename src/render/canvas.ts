@@ -22,7 +22,6 @@ const CELL = 100;
 const BG = "#0d1110";
 const GRID_LINE = "#2a3a32";
 const TEXT = "#f4f1e8";
-const FLOAT_COLOR = "#3ddc6e";
 const FLOAT_LIFE_MS = 600;
 const FLOAT_RISE = 20;
 
@@ -76,7 +75,7 @@ function drawFloater(ctx: CanvasRenderingContext2D, state: GameState): void {
 
   const { x, y } = cellRect(lastEat.col, lastEat.row);
   const rise = (FLOAT_RISE * elapsed) / FLOAT_LIFE_MS;
-  ctx.fillStyle = FLOAT_COLOR;
+  ctx.fillStyle = TEXT;
   ctx.font = "20px monospace";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
