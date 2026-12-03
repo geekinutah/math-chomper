@@ -84,6 +84,7 @@ function makeState(overrides: Partial<GameState> = {}): GameState {
     pendingDir: null,
     queuedDir: null,
     pendingSpawnAt: null,
+    clearTimer: 0,
     ...overrides,
   };
 }
