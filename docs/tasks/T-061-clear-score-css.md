@@ -33,7 +33,7 @@ No TypeScript, no test file, no index.html change.
 | 2 | `npm run build` | Exit 0. |
 | 3 | `grep -c "mc-clear-score" dist/assets/*.css` | `1` — the rule survives the bundle. |
 | 4 | `npm test` | All pass, unchanged count (385). |
-| 5 | `wc -l src/ui/styles-screens.css` | Under 250 (173 + 5 = 178). |
+| 5 | `wc -l src/ui/styles-screens.css` | Under 250 (173 + 6 = 179; the blank-line separator counts). |
 | 6 | `git diff --name-only` | Only `src/ui/styles-screens.css`. |
 
 ## Red evidence
