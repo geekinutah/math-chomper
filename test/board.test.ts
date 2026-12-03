@@ -8,7 +8,7 @@ describe("board", () => {
   it("generateRule multiples returns k in 2-12", () => {
     const rng = seededRng(123);
     for (let i = 0; i < 100; i++) {
-      const rule = generateRule("multiples", 1, rng);
+      const rule = generateRule("multiples", 1, rng, STANDARD);
       expect(rule.mode).toBe("multiples");
       if (rule.mode === "multiples") {
         expect(rule.k).toBeGreaterThanOrEqual(2);
@@ -20,7 +20,7 @@ describe("board", () => {
   it("generateRule factors returns k in 2-12", () => {
     const rng = seededRng(456);
     for (let i = 0; i < 100; i++) {
-      const rule = generateRule("factors", 1, rng);
+      const rule = generateRule("factors", 1, rng, STANDARD);
       expect(rule.mode).toBe("factors");
       if (rule.mode === "factors") {
         expect(rule.k).toBeGreaterThanOrEqual(2);
@@ -32,7 +32,7 @@ describe("board", () => {
   it("generateRule equality returns k in 2-12", () => {
     const rng = seededRng(789);
     for (let i = 0; i < 100; i++) {
-      const rule = generateRule("equality", 1, rng);
+      const rule = generateRule("equality", 1, rng, STANDARD);
       expect(rule.mode).toBe("equality");
       if (rule.mode === "equality") {
         expect(rule.k).toBeGreaterThanOrEqual(2);
@@ -44,7 +44,7 @@ describe("board", () => {
   it("generateRule inequality returns k in 2-12", () => {
     const rng = seededRng(321);
     for (let i = 0; i < 100; i++) {
-      const rule = generateRule("inequality", 1, rng);
+      const rule = generateRule("inequality", 1, rng, STANDARD);
       expect(rule.mode).toBe("inequality");
       if (rule.mode === "inequality") {
         expect(rule.k).toBeGreaterThanOrEqual(2);
@@ -55,21 +55,21 @@ describe("board", () => {
 
   it("generateRule primes has no k", () => {
     const rng = seededRng(1);
-    const rule = generateRule("primes", 1, rng);
+    const rule = generateRule("primes", 1, rng, STANDARD);
     expect(rule.mode).toBe("primes");
   });
 
   it("generateBoardForRule returns 30 cells", () => {
     const rng = seededRng(42);
     const rule: Rule = { mode: "multiples", k: 3 };
-    const board = generateBoardForRule(rule, rng);
+    const board = generateBoardForRule(rule, rng, STANDARD);
     expect(board.length).toBe(30);
   });
 
   it("generateBoardForRule multiples: all numbers", () => {
     const rng = seededRng(99);
     const rule: Rule = { mode: "multiples", k: 6 };
-    const board = generateBoardForRule(rule, rng);
+    const board = generateBoardForRule(rule, rng, STANDARD);
     for (const cell of board) {
       expect(cell.kind).toBe("number");
     }
@@ -78,7 +78,7 @@ describe("board", () => {
   it("generateBoardForRule equality: all expressions", () => {
     const rng = seededRng(77);
     const rule: Rule = { mode: "equality", k: 6 };
-    const board = generateBoardForRule(rule, rng);
+    const board = generateBoardForRule(rule, rng, STANDARD);
     for (const cell of board) {
       expect(cell.kind).toBe("expr");
     }
@@ -143,7 +143,7 @@ describe("board", () => {
   it("generateRule level-scaled: level 1 k ≤ 4", () => {
     const r = seededRng(555);
     for (let i = 0; i < 100; i++) {
-      const rule = generateRule("multiples", 1, r);
+      const rule = generateRule("multiples", 1, r, STANDARD);
       if (rule.mode === "multiples") {
         expect(rule.k).toBeGreaterThanOrEqual(2);
         expect(rule.k).toBeLessThanOrEqual(4);

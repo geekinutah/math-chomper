@@ -1,11 +1,10 @@
 import type { Cell, Mode, Rule } from "@/rules/types";
 import { matches } from "@/rules/match";
-import { generateBoard } from "@/rules/generate";
+import { generateBoardForRule, generateRule } from "@/game/board";
 import type { Enemy, Refuge } from "@/game/enemies";
 import { handleTick } from "@/game/tick";
 import { playerStepDelay } from "@/game/player";
-import { getBand, getGenConfig, getKRange, type Band, type BandName } from "@/content/bands";
-import { ruleKRange } from "@/rules/rule-k";
+import { getBand, type BandName } from "@/content/bands";
 
 export const COLS = 6;
 export const ROWS = 5;
@@ -60,30 +59,9 @@ function defaultRng(): number {
   return (lcgState - 1) / 2147483646;
 }
 
-function randomInt(rng: () => number, min: number, max: number): number {
-  return min + Math.floor(rng() * (max - min + 1));
-}
-
 function nextChallengeMode(rule: Rule): Mode {
   const idx = CHALLENGE_MODES.indexOf(rule.mode);
   return CHALLENGE_MODES[(idx + 1) % CHALLENGE_MODES.length];
-}
-
-function genRule(mode: Mode, level: number, rng: () => number, band: Band): Rule {
-  const { min: floor, max: top } = ruleKRange(mode, level, getKRange(band), band.exprMinResult ?? 0);
-  const k = randomInt(rng, floor, top);
-  switch (mode) {
-    case "primes":
-      return { mode };
-    case "multiples":
-      return { mode, k };
-    case "factors":
-      return { mode, k };
-    case "equality":
-      return { mode, k };
-    case "inequality":
-      return { mode, k };
-  }
 }
 
 function cellIndex(pos: PlayerPos): number {
@@ -126,8 +104,8 @@ export function createInitialState(): GameState {
 function startGame(mode: GameMode, bandName: BandName, rng: () => number): GameState {
   const band = getBand(bandName);
   const ruleMode = mode === "challenge" ? CHALLENGE_MODES[0] : mode;
-  const rule = genRule(ruleMode, 1, rng, band);
-  const board = generateBoard(rule, rng, getGenConfig(band));
+  const rule = generateRule(ruleMode, 1, rng, band);
+  const board = generateBoardForRule(rule, rng, band);
   return {
     ...createInitialState(),
     phase: "playing",
@@ -220,8 +198,8 @@ export function reduce(state: GameState, action: Action, rng?: () => number): Ga
       if (state.phase !== "level-clear") return state;
       const band = getBand(state.band);
       const nextMode: Mode = state.mode === "challenge" ? nextChallengeMode(state.rule) : state.mode;
-      const rule = genRule(nextMode, state.level + 1, r, band);
-      const board = generateBoard(rule, r, getGenConfig(band));
+      const rule = generateRule(nextMode, state.level + 1, r, band);
+      const board = generateBoardForRule(rule, r, band);
       return {
         ...state,
         ...IDLE_STEP,

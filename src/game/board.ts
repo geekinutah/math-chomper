@@ -1,22 +1,11 @@
 import type { Cell, Mode, Rule } from "@/rules/types";
 import { matches } from "@/rules/match";
-import { generateBoard, type GenConfig } from "@/rules/generate";
+import { generateBoard } from "@/rules/generate";
 import { getGenConfig, getKRange, type Band } from "@/content/bands";
 import { ruleKRange } from "@/rules/rule-k";
 
-const DEFAULT_CONFIG: GenConfig = {
-  numMin: 1,
-  numMax: 60,
-  exprOps: ["+", "−", "×", "÷"],
-  exprMin: 0,
-  exprMax: 12,
-};
-
-const DEFAULT_K: { min: number; max: number } = { min: 2, max: 12 };
-
-export function generateRule(mode: Mode, level: number, rng: () => number, band?: Band): Rule {
-  const kRange = band ? getKRange(band) : DEFAULT_K;
-  const { min: kMin, max: top } = ruleKRange(mode, level, kRange, band?.exprMinResult ?? 0);
+export function generateRule(mode: Mode, level: number, rng: () => number, band: Band): Rule {
+  const { min: kMin, max: top } = ruleKRange(mode, level, getKRange(band), band.exprMinResult ?? 0);
   const k = kMin + Math.floor(rng() * (top - kMin + 1));
   switch (mode) {
     case "primes":
@@ -32,9 +21,8 @@ export function generateRule(mode: Mode, level: number, rng: () => number, band?
   }
 }
 
-export function generateBoardForRule(rule: Rule, rng: () => number, band?: Band): Cell[] {
-  const config = band ? getGenConfig(band) : DEFAULT_CONFIG;
-  return generateBoard(rule, rng, config);
+export function generateBoardForRule(rule: Rule, rng: () => number, band: Band): Cell[] {
+  return generateBoard(rule, rng, getGenConfig(band));
 }
 
 export function countMatches(board: Cell[], rule: Rule): number {
