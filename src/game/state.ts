@@ -39,6 +39,7 @@ export type GameState = {
   queuedDir: Dir | null;
   pendingSpawnAt: number | null;
   clearTimer: number;
+  lastEat: { col: number; row: number; points: number; at: number } | null;
 };
 
 export type Action =
@@ -69,7 +70,13 @@ function cellIndex(pos: PlayerPos): number {
 }
 
 const CENTER: PlayerPos = { col: 2, row: 2 };
-const IDLE_STEP = { stepTimer: 0, pendingDir: null, queuedDir: null, clearTimer: 0 };
+const IDLE_STEP = {
+  stepTimer: 0,
+  pendingDir: null,
+  queuedDir: null,
+  clearTimer: 0,
+  lastEat: null,
+};
 
 function freshBoard(): Cell[] {
   return Array.from({ length: BOARD_SIZE }, () => ({ kind: "empty" as const }));
@@ -98,6 +105,7 @@ export function createInitialState(): GameState {
     queuedDir: null,
     pendingSpawnAt: null,
     clearTimer: 0,
+    lastEat: null,
   };
 }
 
@@ -133,6 +141,7 @@ function handleEat(state: GameState, rng: () => number): GameState {
 
   if (matches(state.rule, cell)) {
     const points = state.streak >= 3 ? 15 : 10;
+    const lastEat = { col: state.playerPos.col, row: state.playerPos.row, points, at: state.simTime };
     let score = state.score + points;
     let streak = state.streak + 1;
     let lives = state.lives;
@@ -153,7 +162,7 @@ function handleEat(state: GameState, rng: () => number): GameState {
       nextLifeThreshold += 1000;
     }
 
-    return { ...state, board, score, streak, lives, reserveLives, nextLifeThreshold, phase, clearTimer };
+    return { ...state, board, score, streak, lives, reserveLives, nextLifeThreshold, phase, clearTimer, lastEat };
   }
 
   return handleEnemyHit({ ...state, board }, rng);

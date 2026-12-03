@@ -41,6 +41,7 @@ export function makeState(overrides: Partial<GameState> = {}): GameState {
     queuedDir: null,
     pendingSpawnAt: null,
     clearTimer: 0,
+    lastEat: null,
     ...overrides,
   };
 }

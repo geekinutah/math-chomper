@@ -85,6 +85,7 @@ function makeState(overrides: Partial<GameState> = {}): GameState {
     queuedDir: null,
     pendingSpawnAt: null,
     clearTimer: 0,
+    lastEat: null,
     ...overrides,
   };
 }
@@ -176,5 +177,44 @@ describe("render", () => {
     );
     expect(fake.calls.filter((c) => c.method === "fill").length).toBeGreaterThanOrEqual(3);
     expect(fake.calls.filter((c) => c.method === "fillText")).toHaveLength(0);
+  });
+
+  it("a fresh floater is drawn", () => {
+    const state = makeState({
+      phase: "playing",
+      lastEat: { col: 2, row: 2, points: 10, at: 0 },
+      simTime: 100,
+    });
+    const fake = new FakeCtx();
+    renderBoard(fake as unknown as CanvasRenderingContext2D, state);
+
+    const floats = fake.calls.filter((c) => c.method === "fillText" && c.args[0] === "+10");
+    expect(floats).toHaveLength(1);
+    expect(floats[0].args[1]).toBe(430);
+    expect(floats[0].args[2]).toBeLessThan(300);
+  });
+
+  it("it expires", () => {
+    const state = makeState({
+      phase: "playing",
+      lastEat: { col: 2, row: 2, points: 10, at: 0 },
+      simTime: 700,
+    });
+    const fake = new FakeCtx();
+    renderBoard(fake as unknown as CanvasRenderingContext2D, state);
+
+    expect(fake.calls.filter((c) => c.method === "fillText" && c.args[0] === "+10")).toHaveLength(0);
+  });
+
+  it("not during level-clear", () => {
+    const state = makeState({
+      phase: "level-clear",
+      lastEat: { col: 2, row: 2, points: 10, at: 0 },
+      simTime: 100,
+    });
+    const fake = new FakeCtx();
+    renderBoard(fake as unknown as CanvasRenderingContext2D, state);
+
+    expect(fake.calls.filter((c) => c.method === "fillText" && c.args[0] === "+10")).toHaveLength(0);
   });
 });
