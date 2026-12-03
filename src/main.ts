@@ -17,6 +17,7 @@ import {
   playLevelClear,
   playRefuge,
 } from "@/audio/beeps";
+import { soundForTransition } from "@/audio/transition";
 import {
   loadSettings,
   saveSettings,
@@ -71,24 +72,29 @@ if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 }
 
 function playForTransition(action: Action, prev: GameState, next: GameState): void {
-  if (next.phase === "level-clear" && prev.phase !== "level-clear") {
-    playLevelClear();
-    return;
+  switch (soundForTransition(action, prev, next)) {
+    case "eat":
+      playEat();
+      break;
+    case "wrong":
+      playWrong();
+      break;
+    case "hit":
+      playHit();
+      break;
+    case "level-clear":
+      playLevelClear();
+      break;
+    case "refuge":
+      playRefuge();
+      break;
+    case null:
+      break;
   }
-  if (lostLife(prev, next)) {
-    if (action.type === "eat") playWrong();
-    else playHit();
-    // saveScore rejects scores <= 0, so a 0-point run can never rank.
-    if (next.phase === "game-over" && next.score > 0) {
-      runQualifies = qualifiesForScores(next.score);
-    }
-    return;
-  }
-  if (next.score > prev.score) {
-    playEat();
-  }
-  if (next.refuge !== null && prev.refuge === null) {
-    playRefuge();
+
+  // saveScore rejects scores <= 0, so a 0-point run can never rank.
+  if (lostLife(prev, next) && next.phase === "game-over" && next.score > 0) {
+    runQualifies = qualifiesForScores(next.score);
   }
 }
 
