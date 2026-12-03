@@ -44,6 +44,7 @@ describe("settings", () => {
       modes: { multiples: true, factors: true, primes: true, equality: true, inequality: true, challenge: true },
       mute: false,
       touch: "auto",
+      lastMode: "multiples",
     });
     expect(loadSettings()).toEqual(DEFAULT_SETTINGS);
   });
@@ -54,9 +55,38 @@ describe("settings", () => {
       modes: { ...DEFAULT_SETTINGS.modes, factors: false },
       mute: true,
       touch: "always",
+      lastMode: "multiples",
     };
     saveSettings(s);
     expect(loadSettings()).toEqual(s);
+  });
+
+  it("save/load settings round-trip keeps lastMode", () => {
+    const s: Settings = { ...DEFAULT_SETTINGS, band: "hard", lastMode: "factors" };
+    saveSettings(s);
+    expect(loadSettings()).toEqual(s);
+  });
+
+  it("loadSettings ignores an invalid lastMode", () => {
+    store["mathchomper.settings.v1"] = JSON.stringify({ band: "easy", lastMode: "bogus" });
+    const s = loadSettings();
+    expect(s.band).toBe("easy");
+    expect(s.lastMode).toBe("multiples");
+  });
+
+  it("loadSettings defaults lastMode for a legacy payload", () => {
+    store["mathchomper.settings.v1"] = JSON.stringify({
+      band: "hard",
+      modes: { multiples: true, factors: false, primes: true, equality: true, inequality: true, challenge: true },
+      mute: true,
+      touch: "always",
+    });
+    const s = loadSettings();
+    expect(s.lastMode).toBe("multiples");
+    expect(s.band).toBe("hard");
+    expect(s.modes.factors).toBe(false);
+    expect(s.mute).toBe(true);
+    expect(s.touch).toBe("always");
   });
 
   it("loadSettings merges missing fields", () => {

@@ -142,7 +142,13 @@ const renderAll = (s: GameState): void => {
     subScreen,
     settings,
     (ss: SubScreen) => { subScreen = ss; renderAll(state); },
-    (mode: GameMode, band: BandName) => { subScreen = "none"; dispatch({ type: "start", mode, band }); renderAll(state); },
+    (mode: GameMode, band: BandName) => {
+      settings = { ...settings, band, lastMode: mode };
+      saveSettings(settings);
+      subScreen = "none";
+      dispatch({ type: "start", mode, band });
+      renderAll(state);
+    },
     onSettingsChange,
     onResetScores,
     scores,

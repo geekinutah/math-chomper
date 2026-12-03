@@ -15,6 +15,7 @@ function testSettings(): Settings {
     modes: { multiples: true, factors: true, primes: true, equality: true, inequality: true, challenge: true },
     mute: false,
     touch: "auto",
+    lastMode: "multiples",
   };
 }
 

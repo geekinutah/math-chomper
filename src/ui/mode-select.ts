@@ -164,6 +164,7 @@ export function renderModeSelect(
   }
   if (refs.settings !== settings) {
     refs.band = settings.band;
+    refs.mode = enabled[settings.lastMode] ? settings.lastMode : firstEnabled(enabled);
     refs.settings = settings;
   }
   refs.onModeSelect = onModeSelect;
