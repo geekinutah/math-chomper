@@ -60,7 +60,7 @@ Ledger for contracted work. The controller updates this file. Other roles do not
 | T-056 | Level-Clear Card Score (B-034b) | 6 | done | 1 | — | no |
 | T-057 | Split styles.css (B-041) | — | done | 1 | — | no |
 | T-058 | Generation Dedupe (B-038) | — | in progress | 1 | ../math-chomper-worktrees/t-058-generation-dedupe | no |
-| T-059 | Sound-Transition Decision (B-047) | — | in progress | 1 | ../math-chomper-worktrees/t-059-sound-transition | no |
+| T-059 | Sound-Transition Decision (B-047) | — | done | 1 | — | no |
 | T-060 | Title Strip 8 (B-037) | — | in progress | 1 | ../math-chomper-worktrees/t-060-title-strip-8 | no |
 | T-061 | Clear-Score CSS (B-050) | — | in progress | 1 | ../math-chomper-worktrees/t-061-clear-score-css | no |
 
