@@ -69,7 +69,7 @@ Ledger for contracted work. The controller updates this file. Other roles do not
 | T-065 | Enemy-Cleared Pause (B-049) | 6 | done | 1 | — | no |
 | T-066 | HUD Rescale (B-056) | 6 | done | 1 | — | no |
 | T-067 | Floater Visibility (critic) | 6 | done | 1 | — | no |
-| T-068 | Floater Above Player (B-059) | 6 | in progress | 1 | ../math-chomper-worktrees/t-068-floater-above-player | no |
+| T-068 | Floater Above Player (B-059) | 6 | done | 1 | — | no |
 
 States: `todo`, `in progress`, `verifying`, `done`, `blocked`.
 

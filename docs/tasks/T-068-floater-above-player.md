@@ -7,7 +7,7 @@ Source: B-059 (verifier-filed during T-067). After T-067 the floater is the boar
 
 ## Required behavior
 
-1. `src/render/canvas.ts`: the floater's vertical position moves above the sprite. Change the label's y from `y + CELL / 2 - 20 - rise` to `y + 8 - rise` (near the top edge of the eaten cell; with the player circle's top at `y + 20`, the 20 px label clears it). Everything else (x centred, `TEXT` colour, `20px monospace`, 20 px rise over 600 ms, playing-phase guard) is unchanged.
+1. `src/render/canvas.ts`: the floater's vertical position moves above the sprite. Change the label's y from `y + CELL / 2 - rise` to `y + 8 - rise` (near the top edge of the eaten cell; with the player circle's top at `y + 20`, the 20 px label clears it). Everything else (x centred, `TEXT` colour, `20px monospace`, 20 px rise over 600 ms, playing-phase guard) is unchanged.
 2. `test/render.test.ts`: the "a fresh floater is drawn" test additionally asserts the label's y is **above the player circle's top** for cell row 2 — i.e. `y < 270` (cell y=250, centre 300, circle top 270) — so a regression back onto the sprite fails.
 
 ## Files
@@ -29,7 +29,7 @@ Do not touch `src/render/sprites.ts`, `src/game/*`, `PRODUCT_SPEC.md`, `STATUS.m
 
 ## Red evidence
 
-Add the `y < 270` assertion first: against T-067's position it fails with `expected 276.67 to be less than 270`. Paste it, then the pass.
+Add the `y < 270` assertion first: against T-067's position it fails with `expected 296.67 to be less than 270`. Paste it, then the pass.
 
 ## Edges
 
