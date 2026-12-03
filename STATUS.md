@@ -58,6 +58,7 @@ Ledger for contracted work. The controller updates this file. Other roles do not
 | T-052 | How to Play Screen (B-035) | 6 | done | 1 | — | no |
 | T-055 | Remember Last Choice (B-031) | 6 | in progress | 1 | ../math-chomper-worktrees/t-055-remember-last-choice | no |
 | T-056 | Level-Clear Card Score (B-034b) | 6 | in progress | 1 | ../math-chomper-worktrees/t-056-level-clear-card-score | no |
+| T-057 | Split styles.css (B-041) | — | in progress | 1 | ../math-chomper-worktrees/t-057-split-styles-css | no |
 
 States: `todo`, `in progress`, `verifying`, `done`, `blocked`.
 
