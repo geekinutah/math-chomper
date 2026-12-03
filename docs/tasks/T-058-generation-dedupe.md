@@ -15,10 +15,10 @@ Source: B-038 (backlog, post-T-045 review). Production uses `genRule` in `src/ga
    - Keep `nextChallengeMode` in `state.ts` (challenge rotation is not generation).
    - Remove imports that become unused (`getKRange`, `ruleKRange`, `ruleKRange`'s type if any) so `noUnusedLocals` stays clean.
 3. `test/board.test.ts`: pass `STANDARD` to every `generateRule`/`generateBoardForRule` call that omits a band. Keep the EASY/HARD cases as they are. No assertion changes.
-4. Add two tests proving the shipped path uses the shared generator (add them to `test/board.test.ts` if it stays under 250 lines, otherwise to a new `test/state/rule-generation.test.ts`):
-   - Start: `reduce(createInitialState(), { type: "start", mode: "multiples", band: "standard" }, seededRng(7)).rule` equals `generateRule("multiples", 1, seededRng(7), STANDARD)`.
-   - Next level: a `makeState({ phase: "level-clear", level: 2, mode: "factors", band: "hard" })` + `reduce(..., { type: "next-level" }, seededRng(11)).rule` equals `generateRule("factors", 3, seededRng(11), HARD)`.
-   These must fail if `board.generateRule` changes and `state` does not follow (the verifier will mutate `board.ts`).
+4. Add two tests proving the shipped path uses the shared generator (add them to `test/board.test.ts` if it stays under 250 lines, otherwise to a new `test/state/rule-generation.test.ts`). **Round 2 correction (2026-12-03):** the original seeds (`seededRng(7)`, `seededRng(11)`) both put the expected `k` at the band floor, so a `{ mode, k: band.kMin }` stub passed. Use these decisive cases instead, and assert the **board** as well as the rule so both halves of the dedupe are bound:
+   - **Start:** `const after = reduce(createInitialState(), { type: "start", mode: "multiples", band: "standard" }, quietRng)`; then with a fresh `quietRng` stream compute `const rule = generateRule("multiples", 1, q, STANDARD); const board = generateBoardForRule(rule, q, STANDARD);` and expect `after.rule` to equal `rule` and `after.board` to equal `board`. (`quietRng` = 0.5 yields `k = 3`, not the floor 2.)
+   - **Next level:** `const s = makeState({ phase: "level-clear", level: 2, mode: "equality", band: "hard" })`; `const after = reduce(s, { type: "next-level" }, seededRng(11))`; then with a fresh `seededRng(11)` stream compute `generateRule("equality", 3, r, HARD)` followed by `generateBoardForRule(rule, r, HARD)` on the **same** stream (the shipped path draws `k` first, then the board) and expect `after.rule`/`after.board` to equal them. Equality/HARD has `k` 13–20, so a `band.kMin` (2) stub or a Standard-band call fails.
+   - These must fail if `state` stops calling `board.generateRule`/`generateBoardForRule` (the verifier will mutate both).
 
 ## Files
 
