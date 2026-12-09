@@ -1,5 +1,6 @@
 import type { GameState, Phase } from "./state";
-import { COLS, handleEnemyHit, reduce } from "./state";
+import { COLS } from "./grid";
+import { handleEnemyHit, nextLevel } from "./transitions";
 import { playerStepDelay, stepPos } from "./player";
 import type { Enemy, EnemyKind } from "./enemies";
 import { stepEnemy, sameCell } from "./enemies";
@@ -20,19 +21,15 @@ function genRewriteNumber(config: GenConfig, rng: () => number): Cell {
   return { kind: "number", value };
 }
 
-function genRewriteExpr(config: GenConfig, rng: () => number): Cell {
-  // Shared with board generation so rewrites obey the band's exprMinResult too.
-  return generateExprCell(config, rng);
-}
-
 function genRewriteCell(rule: Rule, config: GenConfig, rng: () => number): Cell {
   const wantMatch = rng() < 0.3;
   const useExpr = rule.mode === "equality" || rule.mode === "inequality";
+  // Rewrites share board generation so they obey the band's exprMinResult too.
   for (let i = 0; i < 3; i++) {
-    const cell = useExpr ? genRewriteExpr(config, rng) : genRewriteNumber(config, rng);
+    const cell = useExpr ? generateExprCell(config, rng) : genRewriteNumber(config, rng);
     if (matches(rule, cell) === wantMatch) return cell;
   }
-  return useExpr ? genRewriteExpr(config, rng) : genRewriteNumber(config, rng);
+  return useExpr ? generateExprCell(config, rng) : genRewriteNumber(config, rng);
 }
 
 function pickEnemyKind(bandName: BandName, level: number, rng: () => number): EnemyKind {
@@ -54,7 +51,7 @@ export function handleTick(
   if (state.phase === "level-clear") {
     const clearTimer = state.clearTimer - action.dt * 1000;
     if (clearTimer > 0) return { ...state, clearTimer };
-    return reduce({ ...state, clearTimer: 0 }, { type: "next-level" }, rng);
+    return nextLevel({ ...state, clearTimer: 0 }, rng);
   }
 
   if (state.phase !== "playing") return state;

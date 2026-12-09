@@ -6,17 +6,15 @@ import { handleTick } from "@/game/tick";
 import { playerStepDelay } from "@/game/player";
 import { getBand, type BandName } from "@/content/bands";
 import { clearPauseMs } from "@/game/clear";
+import { BOARD_SIZE, CENTER, COLS } from "@/game/grid";
+import { CHALLENGE_MODES, handleEnemyHit, nextLevel } from "@/game/transitions";
 
-export const COLS = 6;
-export const ROWS = 5;
-export const BOARD_SIZE = 30;
+export { BOARD_SIZE, COLS, ROWS } from "@/game/grid";
 
 export type Dir = "up" | "down" | "left" | "right";
 export type Phase = "title" | "playing" | "level-clear" | "game-over" | "paused";
 export type PlayerPos = { col: number; row: number };
 export type GameMode = Mode | "challenge";
-
-export const CHALLENGE_MODES: readonly Mode[] = ["multiples", "factors", "primes", "equality", "inequality"];
 
 export type GameState = {
   phase: Phase;
@@ -61,23 +59,9 @@ function defaultRng(): number {
   return (lcgState - 1) / 2147483646;
 }
 
-function nextChallengeMode(rule: Rule): Mode {
-  const idx = CHALLENGE_MODES.indexOf(rule.mode);
-  return CHALLENGE_MODES[(idx + 1) % CHALLENGE_MODES.length];
-}
-
 function cellIndex(pos: PlayerPos): number {
   return pos.row * COLS + pos.col;
 }
-
-const CENTER: PlayerPos = { col: 2, row: 2 };
-const IDLE_STEP = {
-  stepTimer: 0,
-  pendingDir: null,
-  queuedDir: null,
-  clearTimer: 0,
-  lastEat: null,
-};
 
 function freshBoard(): Cell[] {
   return Array.from({ length: BOARD_SIZE }, () => ({ kind: "empty" as const }));
@@ -169,24 +153,6 @@ function handleEat(state: GameState, rng: () => number): GameState {
   return handleEnemyHit({ ...state, board }, rng);
 }
 
-export function handleEnemyHit(state: GameState, rng: () => number): GameState {
-  const spendReserve = state.reserveLives > 0;
-  const lives = spendReserve ? state.lives : state.lives - 1;
-  const reserveLives = spendReserve ? state.reserveLives - 1 : state.reserveLives;
-  if (lives <= 0) {
-    return { ...state, ...IDLE_STEP, lives: 0, streak: 0, freezeTimer: 700, phase: "game-over" };
-  }
-  const blocked = new Set<string>();
-  for (const e of state.enemies) blocked.add(`${e.pos.col},${e.pos.row}`);
-  if (state.refuge) blocked.add(`${state.refuge.pos.col},${state.refuge.pos.row}`);
-  const cells: PlayerPos[] = [];
-  for (let r = 0; r < ROWS; r++)
-    for (let c = 0; c < COLS; c++)
-      if (!blocked.has(`${c},${r}`)) cells.push({ col: c, row: r });
-  const pos = cells.length > 0 ? cells[Math.floor(rng() * cells.length)] : CENTER;
-  return { ...state, ...IDLE_STEP, lives, reserveLives, streak: 0, freezeTimer: 700, playerPos: pos };
-}
-
 export function reduce(state: GameState, action: Action, rng?: () => number): GameState {
   const r = rng ?? defaultRng;
 
@@ -204,26 +170,9 @@ export function reduce(state: GameState, action: Action, rng?: () => number): Ga
     case "enemy-hit":
       if (state.phase !== "playing") return state;
       return handleEnemyHit(state, r);
-    case "next-level": {
+    case "next-level":
       if (state.phase !== "level-clear") return state;
-      const band = getBand(state.band);
-      const nextMode: Mode = state.mode === "challenge" ? nextChallengeMode(state.rule) : state.mode;
-      const rule = generateRule(nextMode, state.level + 1, r, band);
-      const board = generateBoardForRule(rule, r, band);
-      return {
-        ...state,
-        ...IDLE_STEP,
-        phase: "playing",
-        level: state.level + 1,
-        rule,
-        board,
-        playerPos: CENTER,
-        streak: 0,
-        enemies: [],
-        refuge: null,
-        pendingSpawnAt: null,
-      };
-    }
+      return nextLevel(state, r);
     case "pause":
       if (state.phase !== "playing") return state;
       return { ...state, phase: "paused" };

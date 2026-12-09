@@ -1,5 +1,5 @@
 import type { Dir, GameState, PlayerPos } from "@/game/state";
-import { COLS, ROWS } from "@/game/state";
+import { COLS, ROWS } from "@/game/grid";
 import type { Enemy, EnemyKind, Refuge } from "./enemies";
 
 export type { Enemy, EnemyKind, Refuge };
