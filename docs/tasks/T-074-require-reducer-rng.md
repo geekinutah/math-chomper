@@ -33,7 +33,7 @@ Use `seededRng` from `../test-helpers`; do not call `Math.random`.
 
 | # | Command | Expected result |
 |---|---------|-----------------|
-| 1 | `npm test 2>&1 \| rg "Tests \|Test Files "` | All pass. Base is the merged T-073 gate (440 + its import-graph tests); expect that count + your tests. |
+| 1 | `npm test 2>&1 \| rg "Tests \|Test Files "` | All pass. The fork point (after T-073/T-075/T-076/T-077) is 42 files / 448 tests; expect 448 + your tests. |
 | 2 | `npm run typecheck` | Exit 0 — proves no caller relied on the optional rng. |
 | 3 | `npm run build` | Exit 0. |
 | 4 | `rg -n "defaultRng|lcgState" src/` | No match. |

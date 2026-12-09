@@ -38,7 +38,7 @@ Confirm `git diff --name-only -- src/` is empty before the final gate.
 
 | # | Command | Expected result |
 |---|---------|-----------------|
-| 1 | `npm test 2>&1 \| rg "Tests \|Test Files "` | All pass, 443 tests (no new tests beyond the two assertions). |
+| 1 | `npm test 2>&1 \| rg "Tests \|Test Files "` | All pass, 448 tests (no new tests beyond the two assertions; the fork point is 42 files / 448 tests). |
 | 2 | `npm run typecheck` | Exit 0. |
 | 3 | `npm run build` | Exit 0. |
 | 4 | `git diff --name-only` | Only `test/input/keyboard-wiring.test.ts`. |
