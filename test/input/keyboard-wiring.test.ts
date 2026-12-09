@@ -127,4 +127,12 @@ describe("src/main.ts keydown invariant", () => {
   it("routes keys through attachKeyboard(dispatch", () => {
     expect(source).toContain("attachKeyboard(dispatch");
   });
+
+  it("registers exactly one attachKeyboard call in main.ts", () => {
+    expect(source.match(/attachKeyboard\(/g)?.length).toBe(1);
+  });
+
+  it("saves the start-run band and lastMode through settingsForRunStart", () => {
+    expect(source).toMatch(/settingsForRunStart\(settings,\s*mode,\s*band\);\s*saveSettings\(settings\);/);
+  });
 });
