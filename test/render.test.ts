@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import type { Cell, Rule } from "@/rules/types";
 import { COLS, ROWS, type GameState } from "@/game/state";
 import type { Enemy } from "@/game/enemies";
-import { renderBoard } from "@/render/canvas";
+import { createBoardCanvas, renderBoard } from "@/render/canvas";
 import { emptyBoard } from "./test-helpers";
 
 type Call = { method: string; args: unknown[]; fillStyle: string };
@@ -97,6 +97,13 @@ function setCell(board: Cell[], col: number, row: number, cell: Cell): Cell[] {
 }
 
 describe("render", () => {
+  it("createBoardCanvas fills the palette background, not black", () => {
+    const fake = new FakeCtx();
+    const canvas = { width: 0, height: 0, getContext: () => fake } as unknown as HTMLCanvasElement;
+    createBoardCanvas(canvas);
+    expect(fake.calls[0]).toMatchObject({ method: "fillRect", fillStyle: "#0d1110" });
+  });
+
   it("renderBoard never calls strokeRect", () => {
     let board = emptyBoard();
     board = setCell(board, 0, 0, { kind: "number", value: 12 });

@@ -2,8 +2,8 @@ import type { Mode } from "./types";
 
 // Effective k range for a rule: `multiples` widens by one per level (capped at the
 // band's k max); equality/inequality floor at the band's exprMinResult so the key can
-// actually match a generated expression. Single source of truth shared by
-// generateRule (board.ts) and genRule (state.ts) — do not re-derive it at a call site.
+// actually match a generated expression. Single source of truth for generateRule in
+// board.ts — do not re-derive it at a call site.
 export function ruleKRange(
   mode: Mode,
   level: number,
