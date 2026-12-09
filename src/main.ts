@@ -30,6 +30,7 @@ import {
   type TouchMode,
 } from "@/storage";
 import type { BandName } from "@/content/bands";
+import { settingsForRunStart } from "@/settings-run";
 
 const rng = createRng(seedFromTime(Date.now()));
 const TOUCH_RESERVE_PX = 190;
@@ -153,7 +154,7 @@ const renderAll = (s: GameState): void => {
     settings,
     (ss: SubScreen) => { subScreen = ss; renderAll(state); },
     (mode: GameMode, band: BandName) => {
-      settings = { ...settings, band, lastMode: mode };
+      settings = settingsForRunStart(settings, mode, band);
       saveSettings(settings);
       subScreen = "none";
       dispatch({ type: "start", mode, band });
