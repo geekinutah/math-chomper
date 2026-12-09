@@ -54,17 +54,17 @@ Index only. One line per item. The verifier or critic writes the item file in it
 | B-048 | Touch d-pad overlaps the playfield on short/landscape phone viewports | T-051 | resolved (T-064: 190 px reserve + body padding when touch visible; 4 tests; 390x844 arithmetic) |
 | B-049 | Enemy-cleared level enters `level-clear` with no pause (`tick.ts` does not set `clearTimer`) | T-050 | resolved (T-065: shared `clearPauseMs`; both the eater and rewriter paths set `clearTimer`; 6 tests, 5 mutations) |
 | B-050 | `.mc-clear-score` has no CSS rule; the score line renders at body size | T-056 | resolved (T-061: one rule, 18 px `--mc-faint`; bundled-CSS grep verified) |
-| B-051 | Mode-select start-run choice save in `main.ts` is untested end-to-end | T-055 | open (low) |
+| B-051 | Mode-select start-run choice save in `main.ts` is untested end-to-end | T-055 | accepted (T-072) |
 | B-052 | Level-clear test does not assert `simTime` is held | T-050 | resolved (T-062: exact `simTime` assertion; mutation-confirmed) |
 | B-053 | `styles-scores.css` comment says the title strip is "top 5" | T-060 | open (low) |
 | B-054 | `rule-k.ts` comment still names the deleted `genRule` | T-058 | open (low) |
 | B-056 | `applyScale` is not re-run when the HUD appears | T-064 | resolved (T-066: hoisted `applyScale` + HUD-change re-scale; live Playwright overflow check) |
-| B-057 | The level-clearing tick still spawns enemies and refuges; `next-level` leaves `pendingSpawnAt` set | T-065 | open (low) |
+| B-057 | The level-clearing tick still spawns enemies and refuges; `next-level` leaves `pendingSpawnAt` set | T-065 | accepted (T-070) |
 | B-058 | Floating score is drawn under the player in the player's own green | Critic 2026-12-03 | resolved (T-067: board text colour + fillStyle assertion) |
 | B-059 | Floating score still overlaps the player sprite; white on bright green is low contrast | T-067 | resolved (T-068: label starts above the sprite, `y < 270` assertion) |
 | B-060 | Initial canvas fill is `#000000`, not the palette background | T-067 | open (low) |
 | B-061 | Level-clear card is skipped instantly by the Space that clears the level | Critic 2026-12-03 | resolved (T-069: one `keyAction` per keydown; `onAdvanceKey` deleted; 7 tests + live check) |
-| B-062 | Keyboard wiring has no behavioral test; a re-added second keydown listener would be invisible to the gate | T-069 | open (low) |
+| B-062 | Keyboard wiring has no behavioral test; a re-added second keydown listener would be invisible to the gate | T-069 | accepted (T-071) |
 
 States: `open`, `accepted`, `resolved`, `declined`.
 
