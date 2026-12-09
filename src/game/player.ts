@@ -1,5 +1,5 @@
 import type { Dir, PlayerPos } from "@/game/state";
-import { COLS, ROWS } from "@/game/state";
+import { COLS, ROWS } from "@/game/grid";
 
 const BASE_PLAYER_STEP_MS = 140;
 const MIN_PLAYER_STEP_MS = 80;
