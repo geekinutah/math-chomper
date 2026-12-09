@@ -221,6 +221,7 @@ export function reduce(state: GameState, action: Action, rng?: () => number): Ga
         streak: 0,
         enemies: [],
         refuge: null,
+        pendingSpawnAt: null,
       };
     }
     case "pause":

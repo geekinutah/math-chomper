@@ -104,6 +104,11 @@ export function handleTick(
   for (const en of state.enemies) startPos.set(en.id, en.pos);
 
   for (const enemy of state.enemies) {
+    // Once a step wins the level, the rest of this tick must not move or spawn anything.
+    if (phase === "level-clear") {
+      newEnemies.push({ ...enemy });
+      continue;
+    }
     const e: Enemy = { ...enemy, stepTimer: enemy.stepTimer - dtMs };
     if (e.stepTimer > 0) {
       newEnemies.push(e);
@@ -167,22 +172,23 @@ export function handleTick(
   const cap = enemyCap(state.level);
   const removedCount = newEnemies.length - deduped.length;
 
-  // Fire a replacement that was scheduled 2-4 s after an earlier collision.
-  if (pendingSpawnAt !== null && simTime >= pendingSpawnAt) {
-    pendingSpawnAt = null;
-    if (deduped.length < cap) {
-      const kind = pickEnemyKind(state.band, state.level, rng);
-      const ne = spawnEnemy(kind, { ...state, playerPos }, rng);
-      if (ne) { ne.id = nextId(deduped); deduped.push(ne); }
-    }
-  }
-
-  // Schedule a replacement when a collision removed an enemy and we are under cap.
-  if (removedCount > 0 && deduped.length < cap && pendingSpawnAt === null) {
-    pendingSpawnAt = simTime + 2000 + rng() * 2000;
-  }
-
+  // Nothing after a win may step, spawn, or draw RNG.
   if (phase === "playing") {
+    // Fire a replacement that was scheduled 2-4 s after an earlier collision.
+    if (pendingSpawnAt !== null && simTime >= pendingSpawnAt) {
+      pendingSpawnAt = null;
+      if (deduped.length < cap) {
+        const kind = pickEnemyKind(state.band, state.level, rng);
+        const ne = spawnEnemy(kind, { ...state, playerPos }, rng);
+        if (ne) { ne.id = nextId(deduped); deduped.push(ne); }
+      }
+    }
+
+    // Schedule a replacement when a collision removed an enemy and we are under cap.
+    if (removedCount > 0 && deduped.length < cap && pendingSpawnAt === null) {
+      pendingSpawnAt = simTime + 2000 + rng() * 2000;
+    }
+
     for (const e of deduped) {
       if (sameCell(e.pos, playerPos)) {
         return handleEnemyHit(
@@ -191,30 +197,30 @@ export function handleTick(
         );
       }
     }
-  }
 
-  if (refuge && simTime >= refuge.expiresAt) {
-    refuge = null;
-  }
+    if (refuge && simTime >= refuge.expiresAt) {
+      refuge = null;
+    }
 
-  if (!refuge && rng() < refugeSpawnChance(state.level)) {
-    const newRefuge = spawnRefuge({ ...state, playerPos }, simTime, rng);
-    if (newRefuge) {
-      refuge = newRefuge;
-      for (let i = deduped.length - 1; i >= 0; i--) {
-        if (sameCell(deduped[i].pos, newRefuge.pos)) {
-          deduped.splice(i, 1);
+    if (!refuge && rng() < refugeSpawnChance(state.level)) {
+      const newRefuge = spawnRefuge({ ...state, playerPos }, simTime, rng);
+      if (newRefuge) {
+        refuge = newRefuge;
+        for (let i = deduped.length - 1; i >= 0; i--) {
+          if (sameCell(deduped[i].pos, newRefuge.pos)) {
+            deduped.splice(i, 1);
+          }
         }
       }
     }
-  }
 
-  if (deduped.length < cap && rng() < 0.002) {
-    const kind = pickEnemyKind(state.band, state.level, rng);
-    const newEnemy = spawnEnemy(kind, { ...state, playerPos }, rng);
-    if (newEnemy) {
-      newEnemy.id = nextId(deduped);
-      deduped.push(newEnemy);
+    if (deduped.length < cap && rng() < 0.002) {
+      const kind = pickEnemyKind(state.band, state.level, rng);
+      const newEnemy = spawnEnemy(kind, { ...state, playerPos }, rng);
+      if (newEnemy) {
+        newEnemy.id = nextId(deduped);
+        deduped.push(newEnemy);
+      }
     }
   }
 
