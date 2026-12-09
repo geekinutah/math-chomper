@@ -133,6 +133,12 @@ describe("src/main.ts keydown invariant", () => {
   });
 
   it("saves the start-run band and lastMode through settingsForRunStart", () => {
-    expect(source).toMatch(/settingsForRunStart\(settings,\s*mode,\s*band\);\s*saveSettings\(settings\);/);
+    // B-065: pin the assignment too, so `void settingsForRunStart(...)` cannot pass this guard.
+    expect(source).toMatch(/settings\s*=\s*settingsForRunStart\(settings,\s*mode,\s*band\);\s*saveSettings\(settings\);/);
+    // B-068: `settings` is optional in the options type, so only a source guard catches the
+    // dropped field; renderScreens would then fall back to DEFAULT_SETTINGS and save it.
+    expect(source, "renderScreens must still receive settings (B-068)").toMatch(
+      /renderScreens\(screensEl,\s*\{[^}]*?\bsettings,/,
+    );
   });
 });
