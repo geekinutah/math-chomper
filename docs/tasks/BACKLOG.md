@@ -42,10 +42,10 @@ Index only. One line per item. The verifier or critic writes the item file in it
 | B-036 | Straight enemies always spawn facing down | Review 2026-11-09 | resolved (T-048: `legalSpawnDirs` + seeded straight spawn direction; 6 tests, 4 mutations; round 2 after a contract-test correction) |
 | B-037 | Title high-score strip shows 5 of the 8 stored scores | Review 2026-11-09 | resolved (T-060: `slice(0, MAX_SCORES)`; 2 tests, 3 mutations) |
 | B-038 | Two rule/board generation implementations; `board.ts` copies are test-only | Review 2026-11-09 | resolved (T-058: board.ts is the single generator, band required; state.ts 249→227; 2 decisive tests, 4 mutations; round 3 of 3) |
-| B-039 | `state.ts` and `tick.ts` import each other | Review 2026-11-09 | accepted (T-073) |
+| B-039 | `state.ts` and `tick.ts` import each other | Review 2026-11-09 | resolved (T-073: grid/transitions leaves + acyclic import-graph test; verifier PASS r1, 7 mutations) |
 | B-040 | `touch.ts` keeps a stale T-023 comment and a duplicate `TouchMode` type | Review 2026-11-09 | resolved (T-049: type-only import + re-export from storage; bundle byte-identical; verifier PASS r1) |
 | B-041 | `src/ui/styles.css` exceeds the 250-line file limit | Review 2026-11-09 | resolved (T-057: split into base/screens/scores, byte-identical move, bundle unchanged; verifier PASS r1) |
-| B-042 | `renderScreens` takes ten positional parameters | Review 2026-11-09 | accepted (T-075) |
+| B-042 | `renderScreens` takes ten positional parameters | Review 2026-11-09 | resolved (T-075: `ScreenOptions` object; body byte-identical; verifier PASS r1, 5 mutations) |
 | B-043 | `defaultRng` is mutable module-level state in the reducer layer | Review 2026-11-09 | open (low) |
 | B-044 | Small factors/multiples targets force duplicate matching cells | Review 2026-11-09 | open (low) |
 | B-045 | Stale task branches and worktrees remain after completion | Review 2026-11-09 | resolved (2026-12-03: every named local/remote branch merged-and-deleted or confirmed superseded; `main` is the only branch, one worktree) |
@@ -63,13 +63,16 @@ Index only. One line per item. The verifier or critic writes the item file in it
 | B-058 | Floating score is drawn under the player in the player's own green | Critic 2026-12-03 | resolved (T-067: board text colour + fillStyle assertion) |
 | B-059 | Floating score still overlaps the player sprite; white on bright green is low contrast | T-067 | resolved (T-068: label starts above the sprite, `y < 270` assertion) |
 | B-060 | Initial canvas fill is `#000000`, not the palette background | T-067 | resolved (T-076: BG hoisted + initial fill test; verifier PASS r1, mutation-confirmed) |
-| B-066 | `createBoardCanvas` 960×600 size is never asserted | T-076 | open (low) |
-| B-067 | `MAX_SCORES` is defined twice and can drift | T-076 | open (low) |
 | B-061 | Level-clear card is skipped instantly by the Space that clears the level | Critic 2026-12-03 | resolved (T-069: one `keyAction` per keydown; `onAdvanceKey` deleted; 7 tests + live check) |
 | B-062 | Keyboard wiring has no behavioral test; a re-added second keydown listener would be invisible to the gate | T-069 | resolved (T-071: 10 jsdom behavior + `main.ts` source-guard tests; verifier PASS r1, 4 mutations; duplicate-call gap → B-064) |
 | B-063 | `main.ts` can drop the `settingsForRunStart`/`saveSettings` call with the gate green | T-072 | resolved (T-077: source guard for the call+save pair; verifier PASS r1; receiver-anchor gap → B-065) |
 | B-064 | The `main.ts` invariant guard misses a duplicated `attachKeyboard` call | T-071 | resolved (T-077: exact-one `attachKeyboard(` count; verifier PASS r1, duplicate install now red) |
 | B-065 | The start-run guard does not pin the `settings =` assignment | T-077 | accepted (T-078) |
+| B-066 | `createBoardCanvas` 960×600 size is never asserted | T-076 | open (low) |
+| B-067 | `MAX_SCORES` is defined twice and can drift | T-076 | open (low) |
+| B-068 | `main.ts` can drop the `settings` field from the renderScreens options with the gate green | T-075 | accepted (T-078) |
+| B-069 | `enemies.ts` still defines its own `COLS`/`ROWS` | T-073 | open (low) |
+| B-070 | The import-graph guard cannot see runtime re-exports or dynamic imports | T-073 | open (low) |
 
 States: `open`, `accepted`, `resolved`, `declined`.
 
