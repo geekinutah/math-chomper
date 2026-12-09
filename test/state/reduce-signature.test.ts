@@ -22,8 +22,16 @@ function play(state: GameState): GameState {
   return sequence.reduce((s, action) => reduce(s, action, rng), state);
 }
 
+const callWithoutRng = (): GameState =>
+  // @ts-expect-error rng is required
+  reduce(createInitialState(), { type: "start", mode: "multiples", band: "standard" });
+
 describe("reduce signature", () => {
-  it("requires the third rng parameter", () => {
+  it("requires the rng argument at the type level", () => {
+    expect(typeof callWithoutRng).toBe("function");
+  });
+
+  it("rejects the default-parameter form", () => {
     expect(reduce.length).toBe(3);
   });
 
