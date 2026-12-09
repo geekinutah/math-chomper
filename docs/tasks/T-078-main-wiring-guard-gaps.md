@@ -15,7 +15,7 @@ Two assertions added/tightened in the existing `src/main.ts` source-invariant bl
    `/settings\s*=\s*settingsForRunStart\(settings,\s*mode,\s*band\);\s*saveSettings\(settings\);/`.
 2. **Pin the `settings` option (B-068).** Add an assertion that the `renderScreens` call still receives `settings`:
    `expect(source).toMatch(/renderScreens\(screensEl,\s*\{[^}]*?\bsettings,/);`
-   The `[^}]*?` window stops at the first closing brace of the options literal, so it cannot accidentally match a `settings` mention later in the file. `state`, `onAction`, and `subScreen` are already required/positional by the type or caught by `noUnusedLocals`; this closes the one optional field TypeScript cannot catch.
+   The `[^}]*?` window stops at the first `}` anywhere inside the literal (not at the literal's end), so it is decisive only while `settings,` precedes the first brace-bodied callback. The guard is positional; see B-071 for the structural fix. `state`, `onAction`, and `subScreen` are already required/positional by the type or caught by `noUnusedLocals`; this closes the one optional field TypeScript cannot catch.
 
 Keep every other test and assertion unchanged. Name the new assertion so a failure names the dropped field.
 

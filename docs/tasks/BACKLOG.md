@@ -46,7 +46,7 @@ Index only. One line per item. The verifier or critic writes the item file in it
 | B-040 | `touch.ts` keeps a stale T-023 comment and a duplicate `TouchMode` type | Review 2026-11-09 | resolved (T-049: type-only import + re-export from storage; bundle byte-identical; verifier PASS r1) |
 | B-041 | `src/ui/styles.css` exceeds the 250-line file limit | Review 2026-11-09 | resolved (T-057: split into base/screens/scores, byte-identical move, bundle unchanged; verifier PASS r1) |
 | B-042 | `renderScreens` takes ten positional parameters | Review 2026-11-09 | resolved (T-075: `ScreenOptions` object; body byte-identical; verifier PASS r1, 5 mutations) |
-| B-043 | `defaultRng` is mutable module-level state in the reducer layer | Review 2026-11-09 | open (low) |
+| B-043 | `defaultRng` is mutable module-level state in the reducer layer | Review 2026-11-09 | resolved (T-074 r2: rng required, hidden stream deleted, type-level `@ts-expect-error` guard; verifier PASS, 3 mutations) |
 | B-044 | Small factors/multiples targets force duplicate matching cells | Review 2026-11-09 | open (low) |
 | B-045 | Stale task branches and worktrees remain after completion | Review 2026-11-09 | resolved (2026-12-03: every named local/remote branch merged-and-deleted or confirmed superseded; `main` is the only branch, one worktree) |
 | B-046 | Phase 6 was marked complete without the mobile/settings checks it requires | Review 2026-11-09 | resolved (2026-12-03: two full critic passes; 390 px/settings/pause/mute/8-row verified; level-clear card bug fixed by T-069; final critic MET) |
@@ -73,6 +73,8 @@ Index only. One line per item. The verifier or critic writes the item file in it
 | B-068 | `main.ts` can drop the `settings` field from the renderScreens options with the gate green | T-075 | accepted (T-078) |
 | B-069 | `enemies.ts` still defines its own `COLS`/`ROWS` | T-073 | open (low) |
 | B-070 | The import-graph guard cannot see runtime re-exports or dynamic imports | T-073 | open (low) |
+| B-071 | The `renderScreens` `settings` guard is positional, not structural | T-078 | open (low-med) |
+| B-072 | T-079 hygiene rule could be read as banning the mandated `@ts-expect-error` | T-074 | resolved (controller: T-079 wording fixed before the audit) |
 
 States: `open`, `accepted`, `resolved`, `declined`.
 
