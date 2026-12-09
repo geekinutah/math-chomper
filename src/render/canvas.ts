@@ -3,6 +3,10 @@ import { COLS, ROWS } from "@/game/state";
 import type { Cell } from "@/rules/types";
 import { drawPlayer, drawEnemy, drawRefuge } from "./sprites";
 
+const BG = "#0d1110";
+const GRID_LINE = "#2a3a32";
+const TEXT = "#f4f1e8";
+
 export function createBoardCanvas(canvas: HTMLCanvasElement): void {
   canvas.width = 960;
   canvas.height = 600;
@@ -10,7 +14,7 @@ export function createBoardCanvas(canvas: HTMLCanvasElement): void {
   if (ctx === null) {
     return;
   }
-  ctx.fillStyle = "#000000";
+  ctx.fillStyle = BG;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 }
 
@@ -19,9 +23,6 @@ const CANVAS_H = 600;
 const GRID_X = 180;
 const GRID_Y = 50;
 const CELL = 100;
-const BG = "#0d1110";
-const GRID_LINE = "#2a3a32";
-const TEXT = "#f4f1e8";
 const FLOAT_LIFE_MS = 600;
 const FLOAT_RISE = 20;
 

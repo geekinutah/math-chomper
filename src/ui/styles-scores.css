@@ -43,7 +43,7 @@
   color: var(--mc-faint);
 }
 
-/* Title score strip (top 5, compact) */
+/* Title score strip (top 8 = MAX_SCORES, compact) */
 
 .mc-title-scores .mc-score-list {
   margin: 20px 0 8px;
