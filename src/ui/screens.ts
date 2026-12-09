@@ -8,7 +8,20 @@ import { renderHowToPlay } from "@/ui/how-to-play";
 
 export type SubScreen = "none" | "mode-select" | "settings" | "how-to-play";
 
-interface ScreenRefs {
+export interface ScreenOptions {
+  state: GameState;
+  onAction: (a: Action) => void;
+  subScreen?: SubScreen;
+  settings?: Settings;
+  onOpenSubScreen?: (s: SubScreen) => void;
+  onModeSelect?: (mode: GameMode, band: BandName) => void;
+  onSettingsChange?: (s: Settings) => void;
+  onResetScores?: () => void;
+  scores?: ScoreEntry[];
+  onScoreSave?: (name: string) => void;
+}
+
+interface ScreenRefs extends Omit<ScreenOptions, "state" | "subScreen" | "settings" | "scores"> {
   title: HTMLElement; titleScores: HTMLElement;
   levelClear: HTMLElement;
   levelClearText: HTMLElement;
@@ -23,12 +36,6 @@ interface ScreenRefs {
   howToPlayHost: HTMLElement;
   scoreEntered: boolean; initialsShown: boolean;
   displayScores: ScoreEntry[] | null;
-  onAction: (a: Action) => void;
-  onOpenSubScreen?: (s: SubScreen) => void;
-  onModeSelect?: (mode: GameMode, band: BandName) => void;
-  onSettingsChange?: (s: Settings) => void;
-  onResetScores?: () => void;
-  onScoreSave?: (name: string) => void;
 }
 
 const screenRefs = new WeakMap<HTMLElement, ScreenRefs>();
@@ -146,29 +153,18 @@ function buildScreens(
   return r;
 }
 
-export function renderScreens(
-  container: HTMLElement,
-  state: GameState,
-  onAction: (a: Action) => void,
-  subScreen?: SubScreen,
-  settings?: Settings,
-  onOpenSubScreen?: (s: SubScreen) => void,
-  onModeSelect?: (mode: GameMode, band: BandName) => void,
-  onSettingsChange?: (s: Settings) => void,
-  onResetScores?: () => void,
-  scores?: ScoreEntry[],
-  onScoreSave?: (name: string) => void,
-): void {
+export function renderScreens(container: HTMLElement, options: ScreenOptions): void {
+  const { state, subScreen, settings, scores } = options;
   let refs = screenRefs.get(container);
   if (!refs) {
-    refs = buildScreens(container, onAction);
+    refs = buildScreens(container, options.onAction);
   }
-  refs.onAction = onAction;
-  refs.onOpenSubScreen = onOpenSubScreen;
-  refs.onModeSelect = onModeSelect;
-  refs.onSettingsChange = onSettingsChange;
-  refs.onResetScores = onResetScores;
-  refs.onScoreSave = onScoreSave;
+  refs.onAction = options.onAction;
+  refs.onOpenSubScreen = options.onOpenSubScreen;
+  refs.onModeSelect = options.onModeSelect;
+  refs.onSettingsChange = options.onSettingsChange;
+  refs.onResetScores = options.onResetScores;
+  refs.onScoreSave = options.onScoreSave;
 
   const ss = subScreen ?? "none";
   const onTitle = state.phase === "title";

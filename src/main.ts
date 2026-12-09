@@ -148,12 +148,13 @@ const renderAll = (s: GameState): void => {
   renderBoard(ctx, s);
   renderHud(hudEl, s);
   const showInitials = s.phase === "game-over" && runQualifies && !runScoreSaved;
-  renderScreens(
-    screensEl, s, dispatch,
+  renderScreens(screensEl, {
+    state: s,
+    onAction: dispatch,
     subScreen,
     settings,
-    (ss: SubScreen) => { subScreen = ss; renderAll(state); },
-    (mode: GameMode, band: BandName) => {
+    onOpenSubScreen: (ss: SubScreen) => { subScreen = ss; renderAll(state); },
+    onModeSelect: (mode: GameMode, band: BandName) => {
       settings = settingsForRunStart(settings, mode, band);
       saveSettings(settings);
       subScreen = "none";
@@ -163,8 +164,8 @@ const renderAll = (s: GameState): void => {
     onSettingsChange,
     onResetScores,
     scores,
-    showInitials ? onScoreSave : undefined,
-  );
+    onScoreSave: showInitials ? onScoreSave : undefined,
+  });
   const hudHidden = s.phase === "title";
   hudEl.classList.toggle("hidden", hudHidden);
   if (hudHidden !== lastHudHidden) {
