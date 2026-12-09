@@ -53,12 +53,6 @@ export type Action =
   | { type: "restart" }
   | { type: "title" };
 
-let lcgState = 1;
-function defaultRng(): number {
-  lcgState = (lcgState * 16807) % 2147483647;
-  return (lcgState - 1) / 2147483646;
-}
-
 function cellIndex(pos: PlayerPos): number {
   return pos.row * COLS + pos.col;
 }
@@ -153,26 +147,24 @@ function handleEat(state: GameState, rng: () => number): GameState {
   return handleEnemyHit({ ...state, board }, rng);
 }
 
-export function reduce(state: GameState, action: Action, rng?: () => number): GameState {
-  const r = rng ?? defaultRng;
-
+export function reduce(state: GameState, action: Action, rng: () => number): GameState {
   switch (action.type) {
     case "start":
-      return startGame(action.mode, action.band, r);
+      return startGame(action.mode, action.band, rng);
     case "move":
       if (state.phase !== "playing") return state;
       return handleMove(state, action.dir);
     case "eat":
       if (state.phase !== "playing") return state;
-      return handleEat(state, r);
+      return handleEat(state, rng);
     case "tick":
-      return handleTick(state, action, r);
+      return handleTick(state, action, rng);
     case "enemy-hit":
       if (state.phase !== "playing") return state;
-      return handleEnemyHit(state, r);
+      return handleEnemyHit(state, rng);
     case "next-level":
       if (state.phase !== "level-clear") return state;
-      return nextLevel(state, r);
+      return nextLevel(state, rng);
     case "pause":
       if (state.phase !== "playing") return state;
       return { ...state, phase: "paused" };
@@ -180,7 +172,7 @@ export function reduce(state: GameState, action: Action, rng?: () => number): Ga
       if (state.phase !== "paused") return state;
       return { ...state, phase: "playing" };
     case "restart":
-      return startGame(state.mode, state.band, r);
+      return startGame(state.mode, state.band, rng);
     case "title":
       return createInitialState();
   }
