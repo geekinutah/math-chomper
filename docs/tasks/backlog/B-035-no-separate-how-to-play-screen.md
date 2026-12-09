@@ -6,4 +6,4 @@ Risk: low. Spec §11 lists "How to play" as title screen entry #3 and a separate
 Evidence: `src/ui/screens.ts:10-17` defines `HOW_TO_PLAY`; `:77-90` appends it to the `title` element. The browser snapshot of the title shows the "How to Play" list inline with no navigation control. Content is correct, information architecture is not.
 
 Direction: either move the list into its own title-level sub-screen with a "How to play" button, or amend §11 to say the six lines live on the title; pick one so the spec and UI agree.
-State: open
+State: resolved (see docs/tasks/BACKLOG.md).

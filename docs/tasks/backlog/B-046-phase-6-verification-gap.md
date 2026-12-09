@@ -6,4 +6,4 @@ Risk: medium (process). `STATUS.md:32,36` record critic "yes" for T-026 and T-03
 Evidence: `agents/critic.md` "Play log must include ... On phase 6, pause, mute, a high-score entry, and a viewport under 800 px." `STATUS.md:68-70`; browser results recorded in B-030/B-032. `npm test` is green at 335, so the gate does not exercise these integration behaviors.
 
 Direction: before declaring v1 done, run a fresh critic/verifier pass on current `main` against the explicit phase-6 checklist, add a repeatable small-viewport check to the process, and schedule the resulting items (B-029 through B-034) rather than relying on the earlier critic pass.
-State: open
+State: resolved (see docs/tasks/BACKLOG.md).

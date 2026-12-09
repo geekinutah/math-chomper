@@ -6,4 +6,4 @@ Risk: low. `src/input/touch.ts:4-6` says "T-023 will own this type in src/storag
 Evidence: `src/input/touch.ts:4-6`; `src/storage.ts:4` — `export type TouchMode = "always" | "auto";`. The comment names a completed task and the duplicate type can drift.
 
 Direction: import `TouchMode` from `@/storage` in `touch.ts` and delete the stale comment/local alias.
-State: open
+State: resolved (see docs/tasks/BACKLOG.md).

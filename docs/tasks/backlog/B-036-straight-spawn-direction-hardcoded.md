@@ -6,4 +6,4 @@ Risk: low. Spec §9 says a straight enemy, "On spawn, pick a cardinal direction.
 Evidence: `src/game/spawn.ts:75` — `return { id: 0, kind, pos, dir: "down", stepTimer: ... }`. `test/spawn.test.ts` checks kind, position, and timer but not spawn direction, so the constant is unguarded.
 
 Direction: pick a random legal cardinal direction at spawn for straight enemies (other kinds do not use `dir`), add a seeded test that all directions can occur, and keep the first step legal.
-State: open
+State: resolved (see docs/tasks/BACKLOG.md).

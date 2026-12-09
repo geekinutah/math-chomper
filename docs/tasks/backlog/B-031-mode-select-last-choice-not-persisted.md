@@ -6,4 +6,4 @@ Risk: medium. Spec §11.2 says mode select "Remembers last choice." The mode/ban
 Evidence: `src/ui/mode-select.ts:122-123` initialises `mode: "multiples", band: "standard"`; no `storage` import exists in that module. `rg "saveSettings" src` finds only `src/main.ts:117` (settings screen). Browser check: start a Factors/Hard run, reload, reopen Play → Multiples/Standard are selected.
 
 Direction: persist the last mode and band (either in the existing settings record or a dedicated `mathchomper.lastRun.v1` key) when a run starts, and seed the mode picker from it on boot.
-State: open
+State: resolved (see docs/tasks/BACKLOG.md).

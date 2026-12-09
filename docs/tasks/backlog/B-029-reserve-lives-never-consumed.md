@@ -6,4 +6,4 @@ Risk: high. Spec §3 and §10 promise 3 starting lives plus up to 2 reserve live
 Evidence: `src/game/state.ts:180-194` — `const lives = state.lives - 1; if (lives <= 0) { ... phase: "game-over" }` with no `reserveLives` branch. `test/state/eat.test.ts:108-138` asserts only that `reserveLives` increments and caps at 2; no test asserts a reserve life is spent on death. `npm test` is green at 335 tests, so the life economy is not guarded end to end.
 
 Direction: on a life loss, if `reserveLives > 0` decrement it and keep playing instead of advancing `lives` toward game over; add tests for the 3+2 maximum, reserve-first consumption, and game over when both pools are empty.
-State: open
+State: resolved (see docs/tasks/BACKLOG.md).

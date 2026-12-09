@@ -6,4 +6,4 @@ Risk: high. Spec §11.2 and §13 make band and enabled modes parent-facing setti
 Evidence: browser check on 2026-11-09 — Settings → Band "Hard" + uncheck "Factors" → Back → Play. `localStorage["mathchomper.settings.v1"]` contained `{"band":"hard","modes":{"factors":false,...}}`, but mode select highlighted Multiples/Standard, offered Factors, and started Standard. This makes the §13 parent controls placebos.
 
 Direction: pass `Settings` into the mode picker, default the selected band from `settings.band`, disable/hide modes whose `settings.modes[id]` is false, and define a fallback for the all-disabled case; add UI tests for both filtered and defaulted choices.
-State: open
+State: resolved (see docs/tasks/BACKLOG.md).

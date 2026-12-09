@@ -17,4 +17,4 @@ Direction: widen the assertion to
 `/settings\s*=\s*settingsForRunStart\(settings,\s*mode,\s*band\);\s*saveSettings\(settings\);/`
 (or assert `"settings = settingsForRunStart(settings, mode, band);"` is in the source first), so a
 dropped assignment fails in the same place a dropped call or reorder already does.
-State: accepted (T-078)
+State: resolved (see docs/tasks/BACKLOG.md).

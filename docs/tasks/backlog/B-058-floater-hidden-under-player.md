@@ -5,4 +5,4 @@ Risk: low (visual feedback only). §3/§10 require a floating `+10`/`+15` on a c
 
 Evidence: `src/render/canvas.ts` (`drawFloater` position/colour), `src/render/sprites.ts:5-18` (`PLAYER_GREEN = "#3ddc6e"`, radius `cellSize * 0.3`); critic play log 2026-12-03.
 Direction: resolved by T-067 — the floater now uses the board text colour (`TEXT` = `#f4f1e8`) and a render assertion pins the colour so it cannot regress to the player green. A further rise above the sprite would be cosmetic, not required.
-State: resolved (T-067)
+State: resolved (see docs/tasks/BACKLOG.md).

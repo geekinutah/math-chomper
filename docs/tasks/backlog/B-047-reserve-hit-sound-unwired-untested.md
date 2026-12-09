@@ -7,3 +7,4 @@ Risk: low. T-046 required `playForTransition` to treat a reserve spend as a life
 Evidence: `src/main.ts:77`; `rg -ln "main" test/` returns no matches; `npm test` is green at 341 tests on candidate `9c6ecae`.
 
 Direction: extract the transition-to-sound decision into a pure function, e.g. `soundForTransition(action, prev, next): Sound | null`, in its own module, unit-test reserve hit, wrong eat with a reserve, correct eat, level clear, and next-level, and have `src/main.ts` play the returned sound. Watch the 250-line file limit (B-022) and keep it out of `audio.ts` if that file is already near it.
+State: resolved (see docs/tasks/BACKLOG.md).

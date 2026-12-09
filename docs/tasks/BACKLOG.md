@@ -67,14 +67,15 @@ Index only. One line per item. The verifier or critic writes the item file in it
 | B-062 | Keyboard wiring has no behavioral test; a re-added second keydown listener would be invisible to the gate | T-069 | resolved (T-071: 10 jsdom behavior + `main.ts` source-guard tests; verifier PASS r1, 4 mutations; duplicate-call gap → B-064) |
 | B-063 | `main.ts` can drop the `settingsForRunStart`/`saveSettings` call with the gate green | T-072 | resolved (T-077: source guard for the call+save pair; verifier PASS r1; receiver-anchor gap → B-065) |
 | B-064 | The `main.ts` invariant guard misses a duplicated `attachKeyboard` call | T-071 | resolved (T-077: exact-one `attachKeyboard(` count; verifier PASS r1, duplicate install now red) |
-| B-065 | The start-run guard does not pin the `settings =` assignment | T-077 | accepted (T-078) |
+| B-065 | The start-run guard does not pin the `settings =` assignment | T-077 | resolved (T-078: assignment anchored; verifier PASS r1, mutation-confirmed) |
 | B-066 | `createBoardCanvas` 960×600 size is never asserted | T-076 | open (low) |
 | B-067 | `MAX_SCORES` is defined twice and can drift | T-076 | open (low) |
-| B-068 | `main.ts` can drop the `settings` field from the renderScreens options with the gate green | T-075 | accepted (T-078) |
+| B-068 | `main.ts` can drop the `settings` field from the renderScreens options with the gate green | T-075 | resolved (T-078: settings-field guard; verifier PASS r1, mutation-confirmed) |
 | B-069 | `enemies.ts` still defines its own `COLS`/`ROWS` | T-073 | open (low) |
 | B-070 | The import-graph guard cannot see runtime re-exports or dynamic imports | T-073 | open (low) |
 | B-071 | The `renderScreens` `settings` guard is positional, not structural | T-078 | open (low-med) |
 | B-072 | T-079 hygiene rule could be read as banning the mandated `@ts-expect-error` | T-074 | resolved (controller: T-079 wording fixed before the audit) |
+| B-073 | `npm audit` reports 2 high-severity dev-dependency advisories (vite, undici) | T-079 | open (low-med, dev-only) |
 
 States: `open`, `accepted`, `resolved`, `declined`.
 

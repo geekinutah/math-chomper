@@ -7,3 +7,4 @@ Risk: low. When an eater or rewriter clears the last match, `handleTick` sets `p
 Evidence: a throwaway probe (level 4, one eater on the only match, `() => 0` rng) returned `phase === "level-clear"` with `refuge !== null` and `enemies.length === 2`; the second enemy and the refuge were created after the level had already been won. Candidate `src/game/tick.ts` has no `phase` guard on the refuge/spawn blocks.
 
 Direction: once `phase !== "playing"`, skip the remaining enemy loop, the replacement spawn, the refuge roll, and the random spawn roll for that tick (or `break` out of the enemy loop and wrap 171-219 in `if (phase === "playing")`). Also clear `pendingSpawnAt` in `next-level`. Add a tick test that a clearing tick leaves `enemies`, `refuge`, and `pendingSpawnAt` unchanged.
+State: resolved (see docs/tasks/BACKLOG.md).

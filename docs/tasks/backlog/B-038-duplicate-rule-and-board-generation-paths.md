@@ -6,4 +6,4 @@ Risk: medium (drift risk). `src/game/board.ts:17-38` exports `generateRule` and 
 Evidence: `rg -n "generateRule|generateBoardForRule" src test` shows production imports only `allMatchesCleared` from `board.ts`; `generateRule`/`generateBoardForRule` are referenced by `test/board.test.ts` only. `src/game/board.ts:15` also carries its own `DEFAULT_K`/`DEFAULT_CONFIG` solely for those test-only paths.
 
 Direction: make production call the `board.ts` generators (or delete them and test the real state path), so there is one rule-and-board generation source of truth; keep the tests pointed at the shipped path.
-State: open
+State: resolved (see docs/tasks/BACKLOG.md).

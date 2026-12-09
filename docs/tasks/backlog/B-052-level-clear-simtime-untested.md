@@ -5,4 +5,4 @@ Risk: low. Required behavior 4 says the paused card must change nothing, includi
 
 Evidence: `src/game/tick.ts` level-clear hold branch; `test/state/level-clear.test.ts` test 5; T-050 verifier mutation "decrement simTime alone → 7 passed".
 Direction: add `expect(after.simTime).toBe(clear.simTime)` to test 5 (and consider asserting `simTime` unchanged for the whole paused card). One line; no `src/` change.
-State: open
+State: resolved (see docs/tasks/BACKLOG.md).

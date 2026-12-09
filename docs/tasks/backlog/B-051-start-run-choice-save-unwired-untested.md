@@ -7,3 +7,4 @@ Risk: low. T-055 required the `onModeSelect` callback in `src/main.ts` to persis
 Evidence: `src/main.ts:145-151`; mutation `settings = { ...settings, band };` (drop `lastMode`) on candidate `47bb783` leaves `npm test` at 374 passing and `npm run typecheck` exit 0; `rg -ln "main" test/` returns no matches.
 
 Direction: pull the "play with the current pick" step into a pure helper, e.g. `settingsAfterRunStart(settings, mode, band): Settings` in its own module next to the storage helpers, unit-test that it sets both fields and leaves `modes`/`mute`/`touch` alone, and have `main.ts` assign and save the returned object. If a broader fix for B-047 lands (a pure function extracted from `main.ts`'s transition handling), consider one `main.ts` wiring module rather than a second one-off.
+State: resolved (see docs/tasks/BACKLOG.md).

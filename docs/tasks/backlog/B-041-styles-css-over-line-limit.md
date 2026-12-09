@@ -6,4 +6,4 @@ Risk: low. `AGENTS.md` says "Files under 250 lines. Split rather than grow." `sr
 Evidence: `wc -l src/ui/styles.css` → 331. The repo's verifier files note "no file over 250" primarily against `.ts`; `STATUS.md:65` records the T-042 audit as TS-only.
 
 Direction: split the stylesheet by concern (base/HUD, screens, mode select, settings, scores, touch) or record in `AGENTS.md` that the limit applies only to TS. Prefer splitting, since the file is still growing.
-State: open
+State: resolved (see docs/tasks/BACKLOG.md).

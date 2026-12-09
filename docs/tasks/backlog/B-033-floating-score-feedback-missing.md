@@ -6,4 +6,4 @@ Risk: medium. Spec §3 says "+10 for every correct eat ... Floating `+10` on the
 Evidence: `src/game/state.ts:155-156` computes `points`; `src/render/canvas.ts:68-89` has no score-delta drawing. The player sees the HUD number change but not the per-eat reward the spec asks for.
 
 Direction: add a short-lived score-popup effect on correct eats (a small `render/floaters` module or a transient field in view state), showing `+10` or `+15` at the eaten cell; keep score truth in the reducer.
-State: open
+State: resolved (see docs/tasks/BACKLOG.md).

@@ -6,4 +6,4 @@ Risk: high. Spec §6 requires touch to work on a phone and §12 requires the 960
 Evidence: Playwright at 390×844 on 2026-11-09 reported `canvasRect = [960, 600]`, `innerWidth = 390`, `bodyScrollWidth = 675`; the screenshot showed the board clipped on both sides and the level/score/lives HUD off-screen. Touch controls appeared but the playfield was unusable. `agents/critic.md` explicitly lists a viewport under 800 px as a phase-6 play check.
 
 Direction: make the game fit below 960 px (fractional CSS scale, `max-width: 100%` with preserved aspect ratio, or a second small-screen layout), and add a check that the board plus HUD fits at 390 px without horizontal scrolling.
-State: open
+State: resolved (see docs/tasks/BACKLOG.md).

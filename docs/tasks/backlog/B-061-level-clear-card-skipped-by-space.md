@@ -26,4 +26,4 @@ Direction: only treat Space as a skip when it did not just dispatch an eat (e.g.
 the keyboard handler for that event and ignore it in `onAdvanceKey`, or listen for skip on the
 frame after the card renders). Add a DOM-level test or a recorded play step that clears a level
 with Space and asserts the card was visible for roughly `clearPauseMs`.
-State: open
+State: resolved (see docs/tasks/BACKLOG.md).

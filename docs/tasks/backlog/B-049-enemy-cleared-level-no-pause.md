@@ -7,3 +7,4 @@ Risk: medium. Spec §8 says the short pause applies when "all current matches [a
 Evidence: `src/game/tick.ts:113-128` has no `clearTimer` assignment on either clear path; the only assignment is `src/game/state.ts:167-171` in `handleEat`; the timer branch is `src/game/tick.ts:53-57`.
 
 Direction: when `allMatchesCleared` sets `phase = "level-clear"` in the eater/rewriter paths, set the same `state.level % 3 === 0 ? 1000 : 900` pause, ideally through a small shared helper so the rule cannot drift. Add tick tests for both enemy kinds, including the level-3 1000 ms case and a check that the enemy-clear card holds for 0.5 s before advancing. Watch `state.ts`'s 249-line ceiling (B-022).
+State: resolved (see docs/tasks/BACKLOG.md).

@@ -6,4 +6,4 @@ Risk: low. `src/game/state.ts:56-60` keeps `lcgState` at module scope and advanc
 Evidence: `src/game/state.ts:56-60` — module-scoped `let lcgState = 1`; `:196-197` — `const r = rng ?? defaultRng;`. `src/main.ts:31,95` always supplies `rng`. No test exercises the fallback path.
 
 Direction: remove the fallback (make `rng` required) or construct a fresh seeded stream per call; do not keep mutable hidden state in `src/game`.
-State: open
+State: resolved (see docs/tasks/BACKLOG.md).

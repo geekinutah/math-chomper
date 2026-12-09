@@ -6,4 +6,4 @@ Risk: low, possibly intentional. Spec §3 and §10 keep a local top 8; §11 says
 Evidence: `src/ui/screens.ts:203` — `renderScoreList(refs.titleScores, (scores ?? []).slice(0, 5))`. A player with 8 saved scores sees only the top 5 on the title.
 
 Direction: decide whether the title strip is intentionally short; if not, render all 8 or show a "+3 more" hint. If intentional, note it in the spec so it is not re-filed.
-State: open
+State: resolved (see docs/tasks/BACKLOG.md).
